@@ -88,33 +88,39 @@ const ETNO_KNOWLEDGE_BASE = {
   etnias: {
     "Wai Wai": {
       familia: "Karib",
-      regiao: "Calha Norte do Pará e Roraima (Bacia do Rio Mapuera e Trombetas)",
-      populacao: "Mais de 4.350 pessoas",
-      caracteristicas: "Mestres canoeiros e guardiões das matas setentrionais da Amazônia, com sede sociopolítica na Aldeia Polo Mapuera."
+      regiao: "Calha Norte do Pará, Amazonas e Roraima (Bacia do Rio Mapuera e Trombetas)",
+      populacao: "2.691 pessoas no Brasil (SIASI/SESAI 2020, via ISA)",
+      caracteristicas: "Mestres canoeiros e guardiões das matas setentrionais da Amazônia, com a Grande Aldeia Mapuera entre os principais centros sociopolíticos."
+    },
+    "Karipuna do Amapá": {
+      familia: "Kheuol (crioulo de base lexical francesa) e português",
+      regiao: "Complexo do Oiapoque (AP) — especialmente Rio Curipi (TI Uaçá)",
+      populacao: "3.030 pessoas (SIASI/SESAI 2020, via ISA)",
+      caracteristicas: "Povo do Oiapoque com expressiva presença na Aldeia Manga (margem esquerda do Rio Curipi), importante polo político e cultural da região."
     },
     "Galibi-Marworno": {
-      familia: "Aruak e Língua Kréyol",
-      regiao: "Complexo do Oiapoque (Amapá)",
-      populacao: "Mais de 4.195 pessoas",
-      caracteristicas: "Povo anfíbio tradicional das áreas alagáveis do Rio Uaçá, tendo a Aldeia Kumaruman (construída sobre palafitas) como principal centro."
+      familia: "Kheuol (crioulo de base lexical francesa) e português",
+      regiao: "Complexo do Oiapoque (Amapá) — Rio Uaçá (TI Uaçá)",
+      populacao: "2.822 pessoas (SIASI/SESAI 2020, via ISA)",
+      caracteristicas: "Povo tradicional dos campos inundáveis e lagos do Rio Uaçá, tendo a Aldeia Kumarumã como um dos principais centros comunitários."
     },
     "Palikur-Arukwayene": {
       familia: "Aruak",
-      regiao: "Rio Urucauá e Curipi (Amapá)",
-      populacao: "Mais de 2.100 pessoas",
-      caracteristicas: "Habitantes ancestrais dos campos inundáveis, com vasta tradição em astronomia e sede na Aldeia Polo Kumenê."
-    },
-    "Kaxuyana e Tunayana": {
-      familia: "Karib",
-      regiao: "Cabeceiras dos rios Katxuru e Cachorro (Pará)",
-      populacao: "Mais de 1.480 pessoas",
-      caracteristicas: "Conhecidos como 'Povo da Água' (Tunayana), protagonistas da demarcação e preservação do seu território ancestral."
+      regiao: "Rio Urucauá (Urukawá) e Curipi (Amapá) — TI Uaçá",
+      populacao: "1.935 pessoas no Brasil (SIASI/SESAI 2020, via ISA)",
+      caracteristicas: "Habitantes ancestrais dos campos inundáveis do Oiapoque, com sede na Aldeia Polo Kumenê e rica tradição astronômica e manejo hídrico."
     },
     "Hixkaryana": {
       familia: "Karib",
-      regiao: "Médio e Alto Rio Nhamundá (PA/AM)",
-      populacao: "Mais de 850 pessoas",
-      caracteristicas: "Tradicionais navegadores e coletores florestais assentados na calha do Rio Nhamundá."
+      regiao: "Médio e Alto Rio Nhamundá e Mapuera (AM/PA)",
+      populacao: "1.242 pessoas (SIASI/SESAI 2012, via ISA)",
+      caracteristicas: "Tradicionais navegadores e habitantes da bacia do Rio Nhamundá e das TIs Nhamundá/Mapuera e Trombetas/Mapuera."
+    },
+    "Kaxuyana e Tunayana": {
+      familia: "Karib",
+      regiao: "Bacias dos rios Cachorro e Katxuru (Oriximiná e Faro/PA; Nhamundá/AM)",
+      populacao: "Katxuyana: 540 (SIASI/SESAI 2020) • Tunayana: 107 (ref. ISA/IBGE)",
+      caracteristicas: "Povos tradicionalmente ligados aos rios Cachorro e Katxuru; conquistaram a homologação da TI Kaxuyana-Tunayana pelo Decreto nº 12.720, de 17/11/2025."
     }
   },
   rios: {
@@ -161,7 +167,7 @@ function toSIRGAS2000DMSApprox(deg, isLat) {
   const adjMin = minutes === 60 ? 0 : minutes;
 
   const direction = isLat ? (deg >= 0 ? "N" : "S") : (deg >= 0 ? "E" : "W");
-  return `~${adjDeg}° ${String(adjMin).padStart(2, '0')}' ${direction}`;
+  return `≈ ${adjDeg}° ${String(adjMin).padStart(2, '0')}' ${direction}`;
 }
 
 function getSIRGAS2000UTM(lng, lat) {
@@ -184,59 +190,63 @@ window.enhanceTerraIndigenaFeature = function(props) {
   const tiData = {
     "trombetas/mapuera": {
       nome_oficial: "Terra Indígena Trombetas/Mapuera",
-      superficie_ha: 3970420,
-      populacao_estimada: 4350,
-      etnia_nome: "Wai Wai, Hixkaryana, Katuena, Tunayana",
+      superficie_ha: 3970898,
+      populacao_estimada: 896,
+      populacao_fonte: "IBGE Censo 2022 (via ISA)",
+      etnia_nome: "Wai Wai, Hixkaryana, Katuena, Karapawyana, Mawayana, Xereu, Cikiyana, Tunayana, Pianokoto, Waimiri-Atroari",
       familia_linguistica: "Karib e Aruak",
       fase_ti: "Regularizada / Homologada",
-      decreto_homologacao: "Decreto Presidencial s/nº de 18/12/2009",
-      municipios_lista: "Oriximiná, Faro, Nhamundá",
+      decreto_homologacao: "Decreto s/nº de 21/12/2009 (DOU 22/12/2009)",
+      municipios_lista: "Oriximiná, Faro (PA); Nhamundá, Urucará (AM); Caroebe, São João da Baliza (RR)",
       uf_sigla: "PA / AM / RR",
       bacia_principal: "Bacia do Rio Trombetas / Rio Mapuera",
-      bioma: "Amazônia Setentrional",
-      descricao_etnoambiental: "Maior Terra Indígena contígua da Calha Norte do Pará, garantindo a sustentabilidade dos povos Wai Wai."
+      bioma: "Amazônia",
+      descricao_etnoambiental: "Maior Terra Indígena contígua da Calha Norte. Nota: os limites oficiais concentram 896 residentes no Censo IBGE 2022; parte das comunidades Wai Wai do complexo Mapuera também se articula com a TI Nhamundá/Mapuera."
     },
     "kaxuyana-tunayana": {
       nome_oficial: "Terra Indígena Kaxuyana-Tunayana",
-      superficie_ha: 2184602,
-      populacao_estimada: 1480,
-      etnia_nome: "Kaxuyana, Tunayana, Kahyana, Txikiyana",
+      superficie_ha: 2182910,
+      populacao_estimada: 841,
+      populacao_fonte: "ISA / Base TI (Censo 2022 / FUNAI)",
+      etnia_nome: "Kaxuyana, Tunayana, Kahyana, Katuenayana, Mawayana, Txikiyana, Xereu-Hixkaryana, Xereu-Katuena",
       familia_linguistica: "Karib",
-      fase_ti: "Declarada / Regularizada",
-      decreto_homologacao: "Portaria Declaratória MJ nº 196 de 20/09/2018",
-      municipios_lista: "Oriximiná, Faro, Nhamundá",
+      fase_ti: "Homologada",
+      decreto_homologacao: "Decreto nº 12.720, de 17/11/2025 (ant. Portaria MJ nº 1.510/2018)",
+      municipios_lista: "Oriximiná, Faro (PA); Nhamundá (AM)",
       uf_sigla: "PA / AM",
       bacia_principal: "Bacia do Rio Katxuru e Rio Cachorro",
-      bioma: "Floresta Tropical Densa",
-      descricao_etnoambiental: "Território tradicional de refúgio e reconquista histórica dos povos Kaxuyana e Tunayana."
+      bioma: "Amazônia",
+      descricao_etnoambiental: "Território tradicional homologado pelo Decreto nº 12.720/2025 (2.182.910 ha no decreto; 2.184.120 ha no polígono local FUNAI), após décadas de luta pelo retorno dos povos Kaxuyana e Tunayana."
     },
     "nhamundá/mapuera": {
       nome_oficial: "Terra Indígena Nhamundá/Mapuera",
       superficie_ha: 1049520,
-      populacao_estimada: 2950,
-      etnia_nome: "Hixkaryana, Wai Wai",
+      populacao_estimada: 2293,
+      populacao_fonte: "ISA / Iepé / Sesai (Censo IBGE 2010: 1.961)",
+      etnia_nome: "Hixkaryana, Katuenayana, Katxuyana, Wai Wai",
       familia_linguistica: "Karib",
-      fase_ti: "Regularizada",
-      decreto_homologacao: "Decreto Presidencial nº 98.058 de 16/08/1989",
-      municipios_lista: "Faro, Nhamundá, Oriximiná",
-      uf_sigla: "PA / AM",
+      fase_ti: "Regularizada / Homologada",
+      decreto_homologacao: "Decreto nº 98.063, de 17/08/1989 (DOU 18/08/1989)",
+      municipios_lista: "Nhamundá, Urucará (AM); Faro, Oriximiná (PA)",
+      uf_sigla: "AM / PA",
       bacia_principal: "Bacia do Rio Nhamundá e Rio Mapuera",
       bioma: "Amazônia",
-      descricao_etnoambiental: "Sede de comunidades históricas Hixkaryana ao longo da calha do Rio Nhamundá."
+      descricao_etnoambiental: "Território homologado em 1989 na divisa AM/PA, com 99,92% de autodeclaração indígena registrada no recorte do Censo 2022 no Pará."
     },
     "uaçá": {
       nome_oficial: "Terra Indígena Uaçá",
-      superficie_ha: 470160,
-      populacao_estimada: 4195,
-      etnia_nome: "Galibi-Marworno, Palikur-Arukwayene, Karipuna",
-      familia_linguistica: "Kréyol Francês, Aruak (Palikur)",
+      superficie_ha: 470164,
+      populacao_estimada: 6105,
+      populacao_fonte: "IBGE Censo 2022 (via ISA)",
+      etnia_nome: "Galibi-Marworno, Karipuna do Amapá, Palikur",
+      familia_linguistica: "Kheuol (crioulo francês), Aruak (Palikur) e Português",
       fase_ti: "Regularizada / Homologada",
-      decreto_homologacao: "Decreto Presidencial nº 68.667 de 26/05/1971",
+      decreto_homologacao: "Decreto nº 298, de 29/10/1991 (DOU 30/10/1991)",
       municipios_lista: "Oiapoque",
       uf_sigla: "AP",
-      bacia_principal: "Bacia dos Rios Uaçá, Curipi e Urucauá",
+      bacia_principal: "Bacia dos Rios Uaçá, Curipi e Urukawá (Urucauá)",
       bioma: "Amazônia / Campos Inundáveis",
-      descricao_etnoambiental: "Maior território indígena do Amapá, situado no Complexo Transfronteiriço do Oiapoque."
+      descricao_etnoambiental: "Maior Terra Indígena do Amapá (TI Uaçá I e II), situada no Complexo Transfronteiriço do Oiapoque, com 6.105 habitantes segundo o Censo Demográfico IBGE 2022."
     }
   };
 
@@ -255,6 +265,7 @@ window.enhanceTerraIndigenaFeature = function(props) {
     p.superficie = matched.superficie_ha;
     p.superficie_ha_formatada = Number(matched.superficie_ha).toLocaleString('pt-BR') + " ha";
     p.populacao_estimada = matched.populacao_estimada;
+    p.populacao_fonte = matched.populacao_fonte;
     p.etnia_nome = matched.etnia_nome;
     p.fase_ti = matched.fase_ti;
     p.decreto_homologacao = matched.decreto_homologacao;
@@ -286,41 +297,71 @@ window.enhanceAldeiaFeature = function(props, coords) {
   const officialVillageNames = {
     "1860": "Aldeia Paraíso",
     "5270": "Aldeia Qkecekere",
-    "157": "Aldeia Polo Kumaruman",
-    "156": "Aldeia Polo Manga",
-    "158": "Aldeia Polo Kumenê",
-    "1859": "Aldeia Polo Mapuera",
-    "1861": "Aldeia Polo Paraíso / Katxuru",
+    "157": "Aldeia Polo Kumarumã",
+    "144": "Aldeia Polo Manga",
+    "145": "Aldeia Polo Kumenê",
+    "1806": "Aldeia Polo Mapuera",
     "1863": "Aldeia Kwanaramari",
-    "1864": "Aldeia Bateria",
-    "1865": "Aldeia Tamyuru",
-    "1866": "Aldeia Ponkuru"
+    "1852": "Aldeia Bateria",
+    "1801": "Aldeia Tamyuru",
+    "1802": "Aldeia Ponkuru"
+  };
+
+  // [PT-BR] Correções factuais verificadas em fontes oficiais/acadêmicas (UNIFAP, ISA, Funasa/Sesai, ENAJUS)
+  // [EN] Verified factual corrections from official/academic sources
+  const verifiedVillageOverrides = {
+    "144": {
+      etnia_predominante: "Karipuna do Amapá",
+      rio_proximo: "Rio Curipi",
+      populacao_texto: "~980 hab. (ref. Funasa/Sesai, via UNIFAP)",
+      descricao_detalhada: "Uma das maiores aldeias Karipuna do Oiapoque, situada à margem esquerda do Rio Curipi na TI Uaçá."
+    },
+    "145": {
+      etnia_predominante: "Palikur",
+      rio_proximo: "Rio Urucauá (Urukawá)",
+      populacao_texto: "~958 a 1.400 hab. (estudos locais / UNIFAP)",
+      descricao_detalhada: "Aldeia polo do povo Palikur na TI Uaçá, localizada na região do Rio Urukawá (Oiapoque/AP)."
+    },
+    "157": {
+      etnia_predominante: "Galibi-Marworno / Karipuna",
+      rio_proximo: "Rio Uaçá",
+      populacao_texto: "~1.400 hab. (estimativa local)",
+      descricao_detalhada: "Uma das maiores aldeias da TI Uaçá, referência comunitária e de saúde indígena no Rio Uaçá (Oiapoque/AP)."
+    },
+    "1806": {
+      etnia_predominante: "Wai Wai",
+      rio_proximo: "Rio Mapuera",
+      populacao_texto: "~1.000 a 2.000 hab. (estudos acadêmicos / ENAJUS; ver nota da TI)",
+      descricao_detalhada: "Grande Aldeia Mapuera, principal polo sociopolítico e de saúde indígena Wai Wai na bacia do Rio Mapuera."
+    }
   };
 
   let rawName = officialVillageNames[cod] || p.nome_aldei || "Aldeia Indígena";
-  if (cod === "1860" || rawName.includes("Para") || rawName.includes("PARÁ")) {
+  if (cod === "1860") {
     rawName = "Aldeia Paraíso";
-  } else if (cod === "5270" || rawName.toLowerCase().includes("kecekere")) {
+  } else if (cod === "5270") {
     rawName = "Aldeia Qkecekere";
-  } else if (cod === "157" || rawName.toLowerCase().includes("kumarum")) {
-    rawName = "Aldeia Polo Kumaruman";
-  } else if (cod === "1863" || rawName.toLowerCase().includes("kwana")) {
+  } else if (cod === "157") {
+    rawName = "Aldeia Polo Kumarumã";
+  } else if (cod === "1863") {
     rawName = "Aldeia Kwanaramari";
   }
 
   const lng = coords ? coords[0] : (p.coord_long ? parseFloat(p.coord_long) : null);
   const lat = coords ? coords[1] : (p.coord_lat ? parseFloat(p.coord_lat) : null);
+  const ov = verifiedVillageOverrides[cod] || null;
 
   p.nome_formatado = rawName;
   p.nome_aldei = rawName;
   p.terra_indigena = cleanAccents(p.terra_indigena || (lat > 2.0 ? "TI Uaçá" : "TI Trombetas/Mapuera"));
-  p.etnia_predominante = cleanAccents(p.etnia_predominante || (lat > 2.0 ? "Galibi-Marworno / Palikur" : "Wai Wai / Kaxuyana"));
+  p.etnia_predominante = ov ? ov.etnia_predominante : cleanAccents(p.etnia_predominante || (lat > 2.0 ? "Galibi-Marworno / Karipuna / Palikur" : "Wai Wai / Kaxuyana"));
   p.nommunic = cleanAccents(p.nommunic || (lat > 2.0 ? "Oiapoque" : "Oriximiná"));
   p.nomuf = cleanAccents(p.nomuf || (lat > 2.0 ? "Amapá" : "Pará"));
-  p.rio_proximo = cleanAccents(p.rio_proximo || (lat > 2.0 ? "Rio Uaçá" : "Rio Mapuera"));
-  p.populacao_estimada = p.populacao_estimada || 180;
+  p.rio_proximo = ov ? ov.rio_proximo : cleanAccents(p.rio_proximo || (lat > 2.0 ? "Rio Uaçá" : "Rio Mapuera"));
+  p.populacao_texto = ov ? ov.populacao_texto : "Não divulgada individualmente (ver TI)";
+  p.populacao_estimada = ov ? p.populacao_estimada : "N/D";
   p.unidade_saude = cleanAccents(p.unidade_saude || "Atendimento Periódico EMSI (DSEI)");
-  p.descricao_detalhada = cleanAccents(p.descricao_detalhada || "Aldeia indígena atendida pelo Projeto Energia Limpa.");
+  p.descricao_detalhada = ov ? ov.descricao_detalhada : cleanAccents(p.descricao_detalhada || "Comunidade indígena mapeada em base pública oficial (FUNAI).");
 
   p.datum_oficial = "SIRGAS 2000 (EPSG: 4674)";
   p.fonte_oficial = "FUNAI (localização aproximada)";
@@ -328,8 +369,8 @@ window.enhanceAldeiaFeature = function(props, coords) {
   // [PT-BR] Minimização de precisão na exibição (dados de povos originários): 3 casas decimais (~110 m) e DMS sem segundos
   // [EN] Display precision minimization (Indigenous communities): 3 decimal places (~110 m) and DMS without seconds
   if (lng !== null && lat !== null) {
-    p.coord_lat_deg = `~${lat.toFixed(3)}°`;
-    p.coord_long_deg = `~${lng.toFixed(3)}°`;
+    p.coord_lat_deg = `≈ ${lat.toFixed(3)}°`;
+    p.coord_long_deg = `≈ ${lng.toFixed(3)}°`;
     p.coord_lat_dms = toSIRGAS2000DMSApprox(lat, true);
     p.coord_long_dms = toSIRGAS2000DMSApprox(lng, false);
     p.utm_sirgas = getSIRGAS2000UTM(lng, lat);

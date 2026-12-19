@@ -35,9 +35,9 @@
        [PT-BR] ESTILOS CUSTOMIZADOS MOBILE-FIRST (v3.5)
        [EN] CUSTOM MOBILE-FIRST STYLESHEETS (v3.5)
        ========================================================================= -->
-  <link rel="stylesheet" href="css/main.css?v=3.6">
-  <link rel="stylesheet" href="css/map.css?v=3.6">
-  <link rel="stylesheet" href="css/components.css?v=3.6">
+  <link rel="stylesheet" href="css/main.css?v=3.8">
+  <link rel="stylesheet" href="css/map.css?v=3.8">
+  <link rel="stylesheet" href="css/components.css?v=3.9">
 </head>
 <body>
   <!-- [PT-BR] Link de salto para acessibilidade por teclado (LBI / WCAG) -->
@@ -150,41 +150,41 @@
           <h2><i data-lucide="pie-chart" aria-hidden="true"></i> Painel Territorial & Demográfico</h2>
         </div>
         <p class="section-description">
-          Indicadores consolidados calculados localmente no navegador. Valores estimados e informativos (fontes: FUNAI, IBGE e ANA).
+          Indicadores consolidados calculados localmente no navegador. Fontes: IBGE (Censo 2022), Planalto (Decretos), FUNAI e ISA/SIASI-SESAI. Os valores por povo e por TI usam recortes e datas de referência distintos.
         </p>
 
         <!-- Cards de Indicadores Chave / KPI Metric Cards -->
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-icon-box terracotta">
-              <i data-lucide="map"></i>
+              <i data-lucide="map" aria-hidden="true"></i>
             </div>
             <div class="kpi-details">
               <span class="kpi-label">Área Total Demarcada</span>
-              <strong class="kpi-value" id="kpi-total-area">7.674.702 ha</strong>
-              <span class="kpi-subtext">~7,67 milhões de hectares</span>
+              <strong class="kpi-value" id="kpi-total-area">7,67 M ha</strong>
+              <span class="kpi-subtext">7.673.492 ha (decretos)</span>
             </div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-icon-box amber">
-              <i data-lucide="users"></i>
+              <i data-lucide="users" aria-hidden="true"></i>
             </div>
             <div class="kpi-details">
-              <span class="kpi-label">População Estimada</span>
-              <strong class="kpi-value" id="kpi-total-pop">~12.975 hab.</strong>
-              <span class="kpi-subtext">4 Terras Indígenas</span>
+              <span class="kpi-label">População nas 4 TIs</span>
+              <strong class="kpi-value" id="kpi-total-pop">~10.135 hab.</strong>
+              <span class="kpi-subtext">IBGE 2022 / ISA / Sesai</span>
             </div>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-icon-box emerald">
-              <i data-lucide="home"></i>
+              <i data-lucide="home" aria-hidden="true"></i>
             </div>
             <div class="kpi-details">
               <span class="kpi-label">Aldeias Mapeadas</span>
-              <strong class="kpi-value" id="kpi-total-aldeias">28</strong>
-              <span class="kpi-subtext">5 Polos Base de Saúde</span>
+              <strong class="kpi-value" id="kpi-total-aldeias">15</strong>
+              <span class="kpi-subtext" id="kpi-total-aldeias-sub">4 Polos Base de Saúde</span>
             </div>
           </div>
 
@@ -194,17 +194,17 @@
             </div>
             <div class="kpi-details">
               <span class="kpi-label">Recursos Hídricos</span>
-              <strong class="kpi-value" id="kpi-total-water">250 Corpos d'Água</strong>
-              <span class="kpi-subtext">Calha Norte & Oiapoque (856,1 km²)</span>
+              <strong class="kpi-value" id="kpi-total-water">250</strong>
+              <span class="kpi-subtext">Corpos d'água (856,1 km²)</span>
             </div>
           </div>
         </div>
 
-        <!-- Gráfico 1: Distribuição Demográfica por Etnia / Chart 1: Population by Ethnicity -->
+        <!-- Gráfico 1: População dos Povos no Brasil / Chart 1: Ethnic Population -->
         <div class="chart-wrapper-card">
           <div class="chart-title">
-            <span>Composição por Povo / Etnia</span>
-            <i data-lucide="users" style="width:14px;height:14px;color:var(--text-muted)"></i>
+            <span>Povos no Brasil (SIASI/SESAI via ISA)</span>
+            <i data-lucide="users" aria-hidden="true" style="width:14px;height:14px;color:var(--text-muted)"></i>
           </div>
           <div class="chart-canvas-box">
             <canvas id="chart-etnias"></canvas>
@@ -250,41 +250,49 @@
           <!-- ETNIAS / ETHNICITIES -->
           <div class="layer-item-card">
             <span class="badge badge-amber" style="align-self:flex-start">Povo Indígena</span>
-            <strong style="font-size:0.85rem;color:#fbbf24;display:block;margin:0.2rem 0">Povo Wai Wai</strong>
+            <strong style="font-size:0.85rem;color:#fbbf24;display:block;margin:0.2rem 0">Povo Wai Wai (2.691 hab. no Brasil)</strong>
             <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
-              Família linguística <strong>Karib</strong>. Habitantes da bacia do Rio Mapuera e Trombetas na Calha Norte do Pará. Mestres canoeiros e artesãos, com a Aldeia Polo Mapuera como seu maior centro sociopolítico.
-            </p>
-          </div>
-
-          <div class="layer-item-card">
-            <span class="badge badge-emerald" style="align-self:flex-start">Povo Indígena</span>
-            <strong style="font-size:0.85rem;color:#10b981;display:block;margin:0.2rem 0">Povo Galibi-Marworno</strong>
-            <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
-              Língua <strong>Kréyol</strong> e família <strong>Aruak</strong>. Vivem no Complexo do Oiapoque/AP (TI Uaçá). Conhecidos como povo anfíbio pelos lagos e campos alagados, com destaque para a Aldeia Kumaruman (construída sobre palafitas).
-            </p>
-          </div>
-
-          <div class="layer-item-card">
-            <span class="badge badge-cyan" style="align-self:flex-start">Povo Indígena</span>
-            <strong style="font-size:0.85rem;color:#38bdf8;display:block;margin:0.2rem 0">Povo Palikur-Arukwayene</strong>
-            <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
-              Família linguística <strong>Aruak</strong>. Ocupam a calha do Rio Urucauá no Oiapoque/AP, com sede na Aldeia Polo Kumenê. Possuem rica cosmologia astronômica ancestral e domínio sobre os cursos d'água.
+              Família linguística <strong>Karib</strong> (SIASI/SESAI 2020, via ISA). Habitantes das bacias dos rios Mapuera e Trombetas (PA, AM e RR), com a Grande Aldeia Mapuera entre os principais centros sociopolíticos.
             </p>
           </div>
 
           <div class="layer-item-card">
             <span class="badge badge-amber" style="align-self:flex-start">Povo Indígena</span>
-            <strong style="font-size:0.85rem;color:#ea580c;display:block;margin:0.2rem 0">Povos Kaxuyana e Tunayana</strong>
+            <strong style="font-size:0.85rem;color:#fb923c;display:block;margin:0.2rem 0">Povo Karipuna do Amapá (3.030 hab.)</strong>
             <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
-              Família linguística <strong>Karib</strong>. Habitantes das cabeceiras dos rios Cachorro e Katxuru. 'Tunayana' significa literalmente <em>povo da água</em>, sendo protagonistas na demarcação de seu território tradicional.
+              Língua <strong>Kheuol</strong> (crioulo de base lexical francesa) e português (SIASI/SESAI 2020, via ISA). Vivem principalmente ao longo do Rio Curipi na TI Uaçá (Oiapoque/AP), com destaque para a Aldeia Polo Manga.
             </p>
           </div>
 
           <div class="layer-item-card">
             <span class="badge badge-emerald" style="align-self:flex-start">Povo Indígena</span>
-            <strong style="font-size:0.85rem;color:#34d399;display:block;margin:0.2rem 0">Povo Hixkaryana</strong>
+            <strong style="font-size:0.85rem;color:#34d399;display:block;margin:0.2rem 0">Povo Galibi-Marworno (2.822 hab.)</strong>
             <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
-              Família linguística <strong>Karib</strong>. Tradicionalmente assentados ao longo do Rio Nhamundá (divisa Pará e Amazonas), com aldeias como Kassawá e Cafezal.
+              Língua <strong>Kheuol</strong> e português (SIASI/SESAI 2020, via ISA). Vivem no Complexo do Oiapoque/AP (TI Uaçá), às margens do Rio Uaçá e campos alagados, tendo a Aldeia Kumarumã como um dos principais polos comunitários.
+            </p>
+          </div>
+
+          <div class="layer-item-card">
+            <span class="badge badge-blue" style="align-self:flex-start">Povo Indígena</span>
+            <strong style="font-size:0.85rem;color:#38bdf8;display:block;margin:0.2rem 0">Povo Palikur (1.935 hab. no Brasil)</strong>
+            <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
+              Família linguística <strong>Aruak</strong> (SIASI/SESAI 2020, via ISA). Ocupam a calha do Rio Urucauá (Urukawá) na TI Uaçá (Oiapoque/AP), com sede na Aldeia Polo Kumenê e reconhecida tradição astronômica e manejo hídrico.
+            </p>
+          </div>
+
+          <div class="layer-item-card">
+            <span class="badge badge-amber" style="align-self:flex-start">Povo Indígena</span>
+            <strong style="font-size:0.85rem;color:#fdba74;display:block;margin:0.2rem 0">Povos Kaxuyana (540) e Tunayana (107)</strong>
+            <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
+              Família linguística <strong>Karib</strong> (Katxuyana: SIASI/SESAI 2020; Tunayana: ref. ISA/IBGE). Ligados às bacias dos rios Cachorro e Katxuru; conquistaram a homologação da <strong>TI Kaxuyana-Tunayana</strong> pelo Decreto nº 12.720, de 17/11/2025.
+            </p>
+          </div>
+
+          <div class="layer-item-card">
+            <span class="badge badge-emerald" style="align-self:flex-start">Povo Indígena</span>
+            <strong style="font-size:0.85rem;color:#34d399;display:block;margin:0.2rem 0">Povo Hixkaryana (1.242 hab.)</strong>
+            <p style="font-size:0.74rem;color:var(--text-secondary);line-height:1.4">
+              Família linguística <strong>Karib</strong> (SIASI/SESAI 2012, via ISA). Tradicionalmente assentados nas bacias do Rio Nhamundá e Mapuera (AM/PA), especialmente nas TIs Nhamundá/Mapuera e Trombetas/Mapuera.
             </p>
           </div>
 
@@ -342,7 +350,7 @@
           <span aria-hidden="true">•</span>
           <a href="termos.html">Termos de Uso</a>
           <span aria-hidden="true">•</span>
-          <a href="https://github.com/jhamenson/WebGis-Energia-Limpa/issues" target="_blank" rel="noopener noreferrer">Contato</a>
+          <a href="https://github.com/jhamenson/WebGis-Energia-Limpa/issues" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </footer>
     </aside>
@@ -501,10 +509,10 @@
           <!-- Filtro por Terra Indígena / Filter by Indigenous Land -->
           <select id="attr-ti-filter" class="attr-select" aria-label="Filtrar registros por Terra Indígena" title="Filtrar por Terra Indígena">
             <option value="all">Todas as Terras Indígenas</option>
-            <option value="TI Trombetas/Mapuera">TI Trombetas/Mapuera</option>
-            <option value="TI Uaçá">TI Uaçá</option>
-            <option value="TI Nhamundá-Mapuera">TI Nhamundá-Mapuera</option>
-            <option value="TI Kaxuyana-Tunayana">TI Kaxuyana-Tunayana</option>
+            <option value="Trombetas/Mapuera">TI Trombetas/Mapuera</option>
+            <option value="Uaçá">TI Uaçá</option>
+            <option value="Nhamundá/Mapuera">TI Nhamundá/Mapuera</option>
+            <option value="Kaxuyana-Tunayana">TI Kaxuyana-Tunayana</option>
           </select>
         </div>
 
@@ -639,16 +647,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <!-- ====================================================================
-       [PT-BR] MÓDULOS E DATASETS DA APLICAÇÃO (v3.6)
-       [EN] APPLICATION MODULES & DATASETS (v3.6)
+       [PT-BR] MÓDULOS E DATASETS DA APLICAÇÃO (v3.7)
+       [EN] APPLICATION MODULES & DATASETS (v3.7)
        ==================================================================== -->
-  <script src="js/embedded-data.js?v=3.6"></script>
-  <script src="js/data-enhancer.js?v=3.6"></script>
-  <script src="js/map-manager.js?v=3.6"></script>
-  <script src="js/layer-catalog.js?v=3.6"></script>
-  <script src="js/attribute-table.js?v=3.6"></script>
-  <script src="js/analytics-panel.js?v=3.6"></script>
-  <script src="js/export-tools.js?v=3.6"></script>
-  <script src="js/app.js?v=3.6"></script>
+  <script src="js/embedded-data.js?v=3.7"></script>
+  <script src="js/data-enhancer.js?v=3.8"></script>
+  <script src="js/map-manager.js?v=3.8"></script>
+  <script src="js/layer-catalog.js?v=3.8"></script>
+  <script src="js/attribute-table.js?v=3.8"></script>
+  <script src="js/analytics-panel.js?v=3.8"></script>
+  <script src="js/export-tools.js?v=3.7"></script>
+  <script src="js/app.js?v=3.7"></script>
 </body>
 </html>

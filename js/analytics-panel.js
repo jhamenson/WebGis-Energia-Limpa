@@ -41,8 +41,8 @@ class AnalyticsPanel {
     const tiConfig = this.layerCatalog.layers.terrasIndigenas;
     const aldConfig = this.layerCatalog.layers.aldeias;
 
-    let totalAreaHa = 7674702;
-    let totalPop = 12975;
+    let totalAreaHa = 7673492;
+    let totalPop = 10135;
 
     if (tiConfig && tiConfig.geoJsonData && tiConfig.geoJsonData.features) {
       let calcArea = 0;
@@ -56,7 +56,11 @@ class AnalyticsPanel {
       if (calcPop > 0) totalPop = calcPop;
     }
 
-    const totalAldeias = aldConfig && aldConfig.count ? aldConfig.count : 28;
+    const totalAldeias = aldConfig && aldConfig.count ? aldConfig.count : 15;
+    let totalPolos = 4;
+    if (aldConfig && aldConfig.geoJsonData && aldConfig.geoJsonData.features) {
+      totalPolos = aldConfig.geoJsonData.features.filter(f => f.properties && f.properties.e_polo_base).length;
+    }
     const waterConfig = this.layerCatalog.layers.massaDeAgua;
     const totalWater = waterConfig && waterConfig.count ? waterConfig.count : 250;
 
@@ -65,12 +69,14 @@ class AnalyticsPanel {
     const kpiArea = document.getElementById("kpi-total-area");
     const kpiPop = document.getElementById("kpi-total-pop");
     const kpiAld = document.getElementById("kpi-total-aldeias");
+    const kpiAldSub = document.getElementById("kpi-total-aldeias-sub");
     const kpiWater = document.getElementById("kpi-total-water");
 
     if (kpiArea) kpiArea.textContent = (totalAreaHa / 1000000).toFixed(2) + " M ha";
     if (kpiPop) kpiPop.textContent = "~" + totalPop.toLocaleString('pt-BR') + " hab.";
     if (kpiAld) kpiAld.textContent = `${totalAldeias}`;
-    if (kpiWater) kpiWater.textContent = `${totalWater} Corpos d'Água`;
+    if (kpiAldSub) kpiAldSub.textContent = `${totalPolos} Polos Base de Saúde`;
+    if (kpiWater) kpiWater.textContent = `${totalWater}`;
   }
 
   /**
@@ -91,8 +97,8 @@ class AnalyticsPanel {
   }
 
   /**
-   * [PT-BR] Gráfico 1: Composição Demográfica por Povo / Etnia
-   * [EN] Chart 1: Demographic Composition by Indigenous Ethnicity
+   * [PT-BR] Gráfico 1: População Total dos Povos no Brasil (SIASI/SESAI via ISA)
+   * [EN] Chart 1: Ethnic Population in Brazil (SIASI/SESAI via ISA)
    */
   renderEtniasChart() {
     const ctx = document.getElementById("chart-etnias") || document.getElementById("chart-etnias-dist");
@@ -103,10 +109,10 @@ class AnalyticsPanel {
     this.chartEtnias = new Chart(ctx, {
       type: "doughnut",
       data: {
-        labels: ["Wai Wai", "Galibi-Marworno", "Palikur-Arukwayene", "Kaxuyana/Tunayana", "Hixkaryana"],
+        labels: ["Karipuna (AP)", "Galibi-Marworno", "Wai Wai", "Palikur", "Hixkaryana", "Katxuyana", "Tunayana"],
         datasets: [{
-          data: [4350, 4195, 2100, 1480, 850],
-          backgroundColor: ["#ea580c", "#10b981", "#38bdf8", "#fbbf24", "#34d399"],
+          data: [3030, 2822, 2691, 1935, 1242, 540, 107],
+          backgroundColor: ["#f97316", "#10b981", "#ea580c", "#38bdf8", "#34d399", "#fbbf24", "#a78bfa"],
           borderColor: "#12100e",
           borderWidth: 2
         }]
@@ -117,7 +123,7 @@ class AnalyticsPanel {
         plugins: {
           legend: {
             position: "bottom",
-            labels: { color: "#d6d3d1", font: { size: 10, family: "'Plus Jakarta Sans'" } }
+            labels: { color: "#e7e5e4", font: { size: 9, family: "'Plus Jakarta Sans'" } }
           }
         }
       }
@@ -125,8 +131,8 @@ class AnalyticsPanel {
   }
 
   /**
-   * [PT-BR] Gráfico 2: Classificação das Aldeias (Polos Base vs Comunidades)
-   * [EN] Chart 2: Village Classification (Health Bases vs Communities)
+   * [PT-BR] Gráfico 2: Classificação das Aldeias (calculado dinamicamente da camada)
+   * [EN] Chart 2: Village Classification (dynamically computed from layer)
    */
   renderVillageTypeChart() {
     const ctx = document.getElementById("chart-aldeias-type") || document.getElementById("chart-superficie");
@@ -134,13 +140,22 @@ class AnalyticsPanel {
 
     if (this.chartType) this.chartType.destroy();
 
+    let poloCount = 4;
+    let totalCount = 15;
+    const aldConfig = this.layerCatalog.layers.aldeias;
+    if (aldConfig && aldConfig.geoJsonData && aldConfig.geoJsonData.features) {
+      totalCount = aldConfig.geoJsonData.features.length;
+      poloCount = aldConfig.geoJsonData.features.filter(f => f.properties && f.properties.e_polo_base).length;
+    }
+    const otherCount = Math.max(0, totalCount - poloCount);
+
     this.chartType = new Chart(ctx, {
       type: "pie",
       data: {
-        labels: ["Polos Base de Saúde (DSEI)", "Aldeias e Comunidades Tradicionais"],
+        labels: [`Polos Base de Saúde (${poloCount})`, `Aldeias e Comunidades (${otherCount})`],
         datasets: [{
-          data: [5, 23],
-          backgroundColor: ["#ea580c", "#d97706"],
+          data: [poloCount, otherCount],
+          backgroundColor: ["#c2410c", "#d97706"],
           borderColor: "#12100e",
           borderWidth: 2
         }]
@@ -151,7 +166,7 @@ class AnalyticsPanel {
         plugins: {
           legend: {
             position: "bottom",
-            labels: { color: "#d6d3d1", font: { size: 10, family: "'Plus Jakarta Sans'" } }
+            labels: { color: "#e7e5e4", font: { size: 10, family: "'Plus Jakarta Sans'" } }
           }
         }
       }
@@ -159,8 +174,8 @@ class AnalyticsPanel {
   }
 
   /**
-   * [PT-BR] Gráfico 3: População Estimada por Terra Indígena
-   * [EN] Chart 3: Estimated Population by Indigenous Land
+   * [PT-BR] Gráfico 3: População por Terra Indígena (IBGE Censo 2022 / ISA / Sesai)
+   * [EN] Chart 3: Population by Indigenous Land (IBGE Census 2022 / ISA / Sesai)
    */
   renderPopulationChart() {
     const ctx = document.getElementById("chart-population");
@@ -171,10 +186,10 @@ class AnalyticsPanel {
     this.chartPopulation = new Chart(ctx, {
       type: "bar",
       data: {
-        labels: ["Trombetas/Mapuera", "Uaçá", "Nhamundá/Mapuera", "Kaxuyana-Tunayana"],
+        labels: ["Uaçá (IBGE 22)", "Nhamundá/Map. (ISA)", "Trombetas/Map. (IBGE 22)", "Kaxuyana-Tun. (ISA)"],
         datasets: [{
-          label: "População Estimada (hab.)",
-          data: [4350, 4195, 2950, 1480],
+          label: "População residente",
+          data: [6105, 2293, 896, 841],
           backgroundColor: "#f59e0b",
           borderRadius: 4
         }]
@@ -183,8 +198,8 @@ class AnalyticsPanel {
         responsive: true,
         maintainAspectRatio: false,
         scales: {
-          x: { ticks: { color: "#a8a29e", font: { size: 9 } }, grid: { display: false } },
-          y: { ticks: { color: "#a8a29e", font: { size: 9 } }, grid: { color: "rgba(255,255,255,0.05)" } }
+          x: { ticks: { color: "#b8b2ad", font: { size: 9 } }, grid: { display: false } },
+          y: { ticks: { color: "#b8b2ad", font: { size: 9 } }, grid: { color: "rgba(255,255,255,0.08)" } }
         },
         plugins: {
           legend: { display: false }

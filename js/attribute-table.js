@@ -183,10 +183,11 @@ class AttributeTable {
     // Aplica filtro por busca textual e por Terra Indígena
     // Apply text search filter and Indigenous Land filter
     this.filteredFeatures = allFeatures.filter(f => {
-      // Filtro por TI / Indigenous Land filter
+      // Filtro por TI / Indigenous Land filter (normaliza "/" e "-" para evitar inconsistências)
       if (this.selectedTiFilter && this.selectedTiFilter !== "all") {
-        const tiName = f.properties.terra_indigena || f.properties.terrai_nom || f.properties.nome_oficial || "";
-        if (!tiName.includes(this.selectedTiFilter)) return false;
+        const tiRaw = f.properties.terra_indigena || f.properties.terrai_nom || f.properties.nome_oficial || f.properties.ti_conexao || "";
+        const norm = s => String(s).toLowerCase().replace(/[-/]/g, " ").replace(/\bti\b/g, "").replace(/\s+/g, " ").trim();
+        if (!norm(tiRaw).includes(norm(this.selectedTiFilter))) return false;
       }
 
       // Filtro por texto / Text search query
@@ -261,7 +262,7 @@ class AttributeTable {
         { key: "rio_proximo", label: "Rio Principal" },
         { key: "nommunic", label: "Município" },
         { key: "nomuf", label: "UF" },
-        { key: "populacao_estimada", label: "População" },
+        { key: "populacao_texto", label: "População (ref.)" },
         { key: "coord_lat_deg", label: "Lat. aprox." },
         { key: "coord_long_deg", label: "Long. aprox." },
         { key: "fonte_oficial", label: "Fonte" },

@@ -43,7 +43,7 @@ class LayerCatalog {
         count: 15,
         sourceName: "FUNAI",
         sourceUrl: "https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas",
-        licenseNote: "Citação obrigatória da fonte • Atributos complementares: pendente confirmação",
+        licenseNote: "Citação obrigatória da fonte • Dados TI/povos: IBGE (Censo 2022), Planalto e ISA",
         sensitiveNotice: "Dados de povos originários: localizações aproximadas para fins informativos, sem dados pessoais de moradores."
       },
       massaDeAgua: {
@@ -351,7 +351,8 @@ class LayerCatalog {
       const nome = p.nome_oficial || p.terrai_nom || "Terra Indígena";
       const etnias = p.etnia_nome || "Povos Tradicionais";
       const fase = p.fase_ti || "Regularizada";
-      const pop = p.populacao_estimada ? `${p.populacao_estimada.toLocaleString('pt-BR')} habitantes` : "Sob levantamento";
+      const pop = p.populacao_estimada ? `${Number(p.populacao_estimada).toLocaleString('pt-BR')} hab.` : "Sob levantamento";
+      const popFonte = p.populacao_fonte ? ` (${p.populacao_fonte})` : "";
       const area = p.superficie_ha_formatada || (p.superficie ? `${Number(p.superficie).toLocaleString('pt-BR')} ha` : "N/D");
       const mun = p.municipios_lista || p.municipio_ || "Norte do Brasil";
       const uf = p.uf_sigla || "PA / AM / AP";
@@ -381,8 +382,8 @@ class LayerCatalog {
                 <span class="popup-data-val">${area}</span>
               </div>
               <div class="popup-data-cell">
-                <span class="popup-data-label">População Estimada</span>
-                <span class="popup-data-val">${pop}</span>
+                <span class="popup-data-label">População Residente</span>
+                <span class="popup-data-val">${pop}<span style="display:block;font-size:0.62rem;color:#b8b2ad;font-weight:400">${popFonte}</span></span>
               </div>
               <div class="popup-data-cell">
                 <span class="popup-data-label">Localização / UF</span>
@@ -428,7 +429,7 @@ class LayerCatalog {
       const rio = p.rio_proximo || "Rio de Acesso Local";
       const mun = p.nommunic || "Oriximiná";
       const uf = p.nomuf || "Pará";
-      const pop = p.populacao_estimada ? `${p.populacao_estimada} habitantes` : "Comunidade tradicional";
+      const pop = p.populacao_texto || "Não divulgada individualmente (ver TI)";
       const saude = p.unidade_saude || "Atendimento DSEI";
       const desc = p.descricao_detalhada || "Aldeia atendida pelo Projeto Energia Limpa.";
       const latDeg = p.coord_lat_deg || "";

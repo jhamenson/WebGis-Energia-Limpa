@@ -547,7 +547,7 @@
 
 .toast-container {
   position: fixed;
-  bottom: 20px;
+  top: calc(var(--header-height) + 56px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 4000;
@@ -555,6 +555,7 @@
   flex-direction: column;
   gap: 6px;
   pointer-events: none;
+  max-width: calc(100vw - 24px);
 }
 
 .toast {
