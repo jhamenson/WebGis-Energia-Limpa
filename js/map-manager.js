@@ -7,12 +7,13 @@
  * Elaboração feita por: Jhamenson Nascimento
  * Referência Geodésica: SIRGAS 2000 (EPSG:4674)
  * 
- * [PT-BR] Controla a inicialização do Leaflet, camadas base (Google Híbrido,
- *         Satélite, Esri Dark Canvas sem marcas d'água, Relevo OSM), rastreador
- *         de coordenadas geodésicas e geolocalização GPS.
- * [EN] Controls Leaflet initialization, basemaps (Google Hybrid, Satellite,
- *         clean Esri Dark Canvas, OSM Topo), real-time geodetic tracker,
- *         and GPS location.
+ * [PT-BR] Controla a inicialização do Leaflet, camadas base (Esri Satélite
+ *         Híbrido, Esri Satélite Global, Esri Dark Canvas, Esri Topográfico e
+ *         Relevo OpenTopoMap — sem uso ilegal de tiles diretos do Google Maps),
+ *         rastreador de coordenadas geodésicas e geolocalização GPS local.
+ * [EN] Controls Leaflet initialization, compliant basemaps (Esri Hybrid,
+ *         World Imagery, Dark Gray Canvas, World Topo Map, and OpenTopoMap),
+ *         real-time geodetic tracker, and local-only GPS location.
  * =============================================================================
  */
 
@@ -21,8 +22,8 @@ class MapManager {
     /** [PT-BR] Instância principal do mapa / [EN] Main map instance */
     this.map1 = null;
 
-    /** [PT-BR] Basemap ativo inicial (Google Híbrido HD) / [EN] Initial active basemap */
-    this.activeBasemap = "googleHybrid";
+    /** [PT-BR] Basemap ativo inicial (Esri Satélite Híbrido) / [EN] Initial active basemap */
+    this.activeBasemap = "esriHybrid";
 
     /** [PT-BR] Dicionário de camadas base / [EN] Basemap layers dictionary */
     this.basemaps1 = {};
@@ -61,25 +62,32 @@ class MapManager {
    */
   getBasemapLayers() {
     return {
-      // 1. Google Híbrido HD (Satélite de Alta Resolução + Vias e Toponímia)
-      //    Google Hybrid HD (High-Res Satellite + Roads and Labels)
-      googleHybrid: L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
-        attribution: '&copy; Google Maps',
-        maxZoom: 20
+      // 1. Esri Satélite Híbrido (World Imagery + Limites e Rótulos)
+      //    Substitui o Google Híbrido direto para conformidade com Termos de Uso.
+      //    Esri Hybrid (World Imagery + Boundaries & Places — replaces direct Google tiles)
+      esriHybrid: L.layerGroup([
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+          attribution: 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> | Sources: Esri, Maxar, Earthstar Geographics, GIS User Community',
+          maxZoom: 19
+        }),
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+          attribution: 'Esri, Garmin, HERE, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+          maxZoom: 19
+        })
+      ]),
+
+      // 2. Esri Satélite Global (Imagens Aéreas Puras)
+      //    Esri World Imagery (Pure Aerial Imagery)
+      satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        attribution: 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> | Sources: Esri, Maxar, Earthstar Geographics, GIS User Community',
+        maxZoom: 19
       }),
 
-      // 2. Google Satélite Puro (Imagens Aéreas sem Textos)
-      //    Google Satellite (Pure Aerial Imagery)
-      googleSat: L.tileLayer("https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}", {
-        attribution: '&copy; Google Maps',
-        maxZoom: 20
-      }),
-
-      // 3. Esri Dark Canvas (Tema Escuro Oficial sem Marcas d'Água)
-      //    Esri Dark Canvas (Official Dark Gray Base + Reference, No Watermarks)
+      // 3. Esri Dark Canvas (Tema Escuro Oficial)
+      //    Esri World Dark Gray Canvas (Base + Reference)
       dark: L.layerGroup([
         L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-          attribution: '&copy; Esri, DeLorme, &copy; OpenStreetMap',
+          attribution: 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> | Sources: Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, GIS User Community',
           maxZoom: 16
         }),
         L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
@@ -87,20 +95,35 @@ class MapManager {
         })
       ]),
 
-      // 4. Esri Satélite Global
-      //    Esri World Imagery
-      satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        attribution: '&copy; Esri, Maxar, Earthstar Geographics',
+      // 4. Esri Topográfico (World Topo Map)
+      //    Esri World Topographic Map
+      esriTopo: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a> | Sources: Esri, HERE, Garmin, Intermap, USGS, FAO, &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
         maxZoom: 19
       }),
 
-      // 5. Relevo Topográfico (Curvas de Nível e Altimetria)
-      //    OpenTopoMap Topographic Relief & Contours
+      // 5. Relevo Topográfico OpenTopoMap (Curvas de Nível e Altimetria)
+      //    OpenTopoMap Topographic Relief & Contours (CC-BY-SA)
       topo: L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; OpenTopoMap',
+        attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org" target="_blank" rel="noopener noreferrer">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA</a>)',
         maxZoom: 17
       })
     };
+  }
+
+  /**
+   * [PT-BR] Retorna texto simples da atribuição do mapa base ativo (para exportações PNG/PDF)
+   * [EN] Returns plain text attribution of the active basemap (for PNG/PDF exports)
+   */
+  getActiveBasemapAttributionText() {
+    const mapAttr = {
+      esriHybrid: "Esri, Maxar, Earthstar Geographics, Garmin, HERE, © OpenStreetMap contributors",
+      satellite: "Esri, Maxar, Earthstar Geographics, GIS User Community",
+      dark: "Esri, HERE, Garmin, © OpenStreetMap contributors, GIS User Community",
+      esriTopo: "Esri, HERE, Garmin, Intermap, USGS, FAO, © OpenStreetMap contributors",
+      topo: "© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)"
+    };
+    return mapAttr[this.activeBasemap] || "Esri / OpenStreetMap contributors";
   }
 
   /**
@@ -114,7 +137,7 @@ class MapManager {
       center: this.defaultCenter,
       zoom: this.defaultZoom,
       minZoom: 4,
-      maxZoom: 20,
+      maxZoom: 19,
       maxBounds: [
         [-25.0, -90.0],
         [25.0, -30.0]
@@ -124,11 +147,11 @@ class MapManager {
       attributionControl: false
     });
 
-    // Atribuição de autoria científica oficial na barra inferior do mapa
-    // Official scientific authorship attribution in bottom map bar
+    // Atribuição de autoria científica e fontes oficiais na barra inferior do mapa
+    // Official authorship and public data source attribution in bottom map bar
     L.control.attribution({
       position: "bottomright",
-      prefix: 'Elaboração feita por <strong>Jhamenson Nascimento</strong> | <span style="color:#ea580c">SIRGAS 2000</span>'
+      prefix: 'Elaboração: <strong>Jhamenson Nascimento</strong> | SIRGAS 2000 | Dados: <a href="https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas" target="_blank" rel="noopener noreferrer">FUNAI</a>, <a href="https://www.ibge.gov.br/geociencias/downloads-geociencias.html" target="_blank" rel="noopener noreferrer">IBGE</a>, <a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer">ANA</a>'
     }).addTo(this.map1);
 
     this.basemaps1 = this.getBasemapLayers();
@@ -168,14 +191,25 @@ class MapManager {
     if (toggleBtn && menu) {
       toggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        menu.classList.toggle("open");
-        toggleBtn.classList.toggle("active");
+        const isOpen = menu.classList.toggle("open");
+        toggleBtn.classList.toggle("active", isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
       });
 
       document.addEventListener("click", (e) => {
         if (!menu.contains(e.target) && e.target !== toggleBtn) {
           menu.classList.remove("open");
           toggleBtn.classList.remove("active");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+          menu.classList.remove("open");
+          toggleBtn.classList.remove("active");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.focus();
         }
       });
     }
@@ -188,15 +222,22 @@ class MapManager {
         const selectedBasemap = item.getAttribute("data-basemap");
         this.switchBasemap(selectedBasemap);
 
-        items.forEach((i) => i.classList.remove("active"));
+        items.forEach((i) => {
+          i.classList.remove("active");
+          i.setAttribute("aria-checked", "false");
+        });
         item.classList.add("active");
+        item.setAttribute("aria-checked", "true");
 
         const label = item.querySelector("strong")?.innerText || "Mapa Base";
         const labelEl = document.getElementById("active-basemap-label");
         if (labelEl) labelEl.innerText = label;
 
         if (menu) menu.classList.remove("open");
-        if (toggleBtn) toggleBtn.classList.remove("active");
+        if (toggleBtn) {
+          toggleBtn.classList.remove("active");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
       });
     });
   }
@@ -346,14 +387,25 @@ class MapManager {
     if (toggleBtn && popover) {
       toggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        popover.classList.toggle("open");
-        toggleBtn.classList.toggle("active");
+        const isOpen = popover.classList.toggle("open");
+        toggleBtn.classList.toggle("active", isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(isOpen));
       });
 
       document.addEventListener("click", (e) => {
         if (!popover.contains(e.target) && e.target !== toggleBtn) {
           popover.classList.remove("open");
           toggleBtn.classList.remove("active");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && popover.classList.contains("open")) {
+          popover.classList.remove("open");
+          toggleBtn.classList.remove("active");
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.focus();
         }
       });
     }

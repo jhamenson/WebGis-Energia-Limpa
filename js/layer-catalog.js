@@ -40,7 +40,11 @@ class LayerCatalog {
         opacity: 1.0,
         geoJsonData: null,
         leafletLayer: null,
-        count: 28
+        count: 15,
+        sourceName: "FUNAI",
+        sourceUrl: "https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas",
+        licenseNote: "Citação obrigatória da fonte • Atributos complementares: pendente confirmação",
+        sensitiveNotice: "Dados de povos originários: localizações aproximadas para fins informativos, sem dados pessoais de moradores."
       },
       massaDeAgua: {
         id: "massaDeAgua",
@@ -55,7 +59,10 @@ class LayerCatalog {
         opacity: 0.85,
         geoJsonData: null,
         leafletLayer: null,
-        count: 250
+        count: 250,
+        sourceName: "ANA (BHO)",
+        sourceUrl: "https://dadosabertos.ana.gov.br/",
+        licenseNote: "Dados Abertos (Decreto nº 8.777/2016) • Trechos Amazônia Legal: origem complementar pendente"
       },
       terrasIndigenas: {
         id: "terrasIndigenas",
@@ -71,7 +78,10 @@ class LayerCatalog {
         opacity: 0.85,
         geoJsonData: null,
         leafletLayer: null,
-        count: 4
+        count: 4,
+        sourceName: "FUNAI / IBGE",
+        sourceUrl: "https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas",
+        licenseNote: "Reprodução permitida mediante citação obrigatória da fonte"
       }
     };
 
@@ -225,7 +235,8 @@ class LayerCatalog {
           return L.marker(latlng, {
             icon: customIcon,
             pane: config.pane || "aldeiasPane",
-            opacity: config.opacity !== undefined ? config.opacity : 1.0
+            opacity: config.opacity !== undefined ? config.opacity : 1.0,
+            alt: `${feature.properties.nome_aldei || 'Aldeia indígena'} (localização aproximada)`
           });
         },
         onEachFeature: (feature, layer) => {
@@ -389,11 +400,19 @@ class LayerCatalog {
                 <span class="popup-data-label">Ato Legal de Homologação</span>
                 <span class="popup-data-val" style="font-size:0.75rem">${decreto}</span>
               </div>
+              <div class="popup-data-cell full-width">
+                <span class="popup-data-label">Fonte & Licença</span>
+                <span class="popup-data-val" style="font-size:0.7rem;color:#d6d3d1">
+                  <a href="https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">FUNAI</a> •
+                  <a href="https://www.ibge.gov.br/geociencias/downloads-geociencias.html" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">IBGE</a>
+                  (citação obrigatória da fonte)
+                </span>
+              </div>
             </div>
           </div>
           <div class="popup-footer">
-            <span class="badge badge-emerald"><i data-lucide="trees" style="width:12px;height:12px"></i> ${bioma}</span>
-            <button class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" style="width:12px;height:12px"></i> Centralizar</button>
+            <span class="badge badge-emerald"><i data-lucide="trees" aria-hidden="true" style="width:12px;height:12px"></i> ${bioma}</span>
+            <button type="button" class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" aria-hidden="true" style="width:12px;height:12px"></i> Centralizar</button>
           </div>
         </div>
       `;
@@ -456,21 +475,28 @@ class LayerCatalog {
                 <span class="popup-data-val" style="color:#f59e0b">${saude}</span>
               </div>
               <div class="popup-data-cell full-width">
-                <span class="popup-data-label">Coordenadas Oficiais (SIRGAS 2000)</span>
+                <span class="popup-data-label">Coordenadas Aproximadas (SIRGAS 2000)</span>
                 <span class="popup-data-val" style="font-family:var(--font-mono);font-size:0.72rem">
                   Lat: ${latDeg} • Long: ${longDeg}<br>
-                  <span style="color:#a8a29e">${latDms} • ${longDms}</span>
+                  <span style="color:#b8b2ad">${latDms} • ${longDms}</span>
                 </span>
               </div>
               <div class="popup-data-cell full-width">
-                <span class="popup-data-label">Referência Geodésica</span>
-                <span class="popup-data-val" style="font-size:0.7rem;color:#10b981">${utm}</span>
+                <span class="popup-data-label">Referência Geodésica & Fonte</span>
+                <span class="popup-data-val" style="font-size:0.7rem;color:#6ee7b7">
+                  ${utm} • <a href="https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">FUNAI</a>
+                </span>
+              </div>
+              <div class="popup-data-cell full-width" style="background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.35);border-radius:4px;padding:0.4rem 0.5rem;">
+                <span class="popup-data-val" style="font-size:0.68rem;color:#fcd34d;font-weight:500;">
+                  Aviso: localização aproximada para fins informativos e educacionais, sem dados pessoais de moradores (fonte oficial: FUNAI).
+                </span>
               </div>
             </div>
           </div>
           <div class="popup-footer">
-            <span class="badge badge-amber"><i data-lucide="sun" style="width:12px;height:12px"></i> Projeto Energia Limpa</span>
-            <button class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" style="width:12px;height:12px"></i> Centralizar</button>
+            <span class="badge badge-amber"><i data-lucide="sun" aria-hidden="true" style="width:12px;height:12px"></i> Projeto Energia Limpa</span>
+            <button type="button" class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" aria-hidden="true" style="width:12px;height:12px"></i> Centralizar</button>
           </div>
         </div>
       `;
@@ -520,14 +546,17 @@ class LayerCatalog {
                 <span class="popup-data-val">${mun} (${uf})</span>
               </div>
               <div class="popup-data-cell full-width">
-                <span class="popup-data-label">Base Cartográfica</span>
-                <span class="popup-data-val" style="font-size:0.7rem;color:#10b981">Agência Nacional de Águas • SIRGAS 2000</span>
+                <span class="popup-data-label">Fonte & Licença</span>
+                <span class="popup-data-val" style="font-size:0.7rem;color:#6ee7b7">
+                  <a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">ANA (BHO / Dados Abertos)</a> • SIRGAS 2000
+                  <br><span style="color:#b8b2ad;font-weight:400;">Trechos Amazônia Legal: origem complementar pendente de confirmação (<a href="termos.html#sec-fontes" style="color:#fdba74">ver Termos</a>).</span>
+                </span>
               </div>
             </div>
           </div>
           <div class="popup-footer">
-            <span class="badge badge-blue"><i data-lucide="waves" style="width:12px;height:12px"></i> BHO 2019</span>
-            <button class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" style="width:12px;height:12px"></i> Centralizar</button>
+            <span class="badge badge-blue"><i data-lucide="waves" aria-hidden="true" style="width:12px;height:12px"></i> BHO / Hidrografia</span>
+            <button type="button" class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" aria-hidden="true" style="width:12px;height:12px"></i> Centralizar</button>
           </div>
         </div>
       `;
@@ -574,39 +603,48 @@ class LayerCatalog {
       const layer = this.layers[g.layerId];
       if (!layer) return;
 
+      const sourceHtml = layer.sourceName && layer.sourceUrl
+        ? `<div class="layer-source-meta">
+             <span>Fonte: <a href="${layer.sourceUrl}" target="_blank" rel="noopener noreferrer">${layer.sourceName}</a></span>
+             ${layer.licenseNote ? `<span class="layer-license-note">${layer.licenseNote}</span>` : ''}
+             ${layer.sensitiveNotice ? `<span class="layer-sensitive-note">${layer.sensitiveNotice}</span>` : ''}
+           </div>`
+        : "";
+
       html += `
         <div class="layer-catalog-group" id="${g.id}">
-          <div class="layer-group-header" onclick="this.parentElement.classList.toggle('collapsed')">
-            <div class="layer-group-title">
-              <i data-lucide="${g.icon}" style="width:14px;height:14px;color:#ea580c"></i>
+          <button type="button" class="layer-group-header" aria-expanded="true" aria-controls="${g.id}-items" onclick="const grp=this.parentElement;const isCollapsed=grp.classList.toggle('collapsed');this.setAttribute('aria-expanded', String(!isCollapsed));">
+            <span class="layer-group-title">
+              <i data-lucide="${g.icon}" aria-hidden="true" style="width:14px;height:14px;color:#fb923c"></i>
               ${g.name}
-            </div>
-            <i data-lucide="chevron-down" class="layer-group-collapse-icon"></i>
-          </div>
-          <div class="layer-group-items">
+            </span>
+            <i data-lucide="chevron-down" aria-hidden="true" class="layer-group-collapse-icon"></i>
+          </button>
+          <div class="layer-group-items" id="${g.id}-items">
             <div class="layer-item-card" data-layer-id="${layer.id}">
               <div class="layer-card-top">
                 <label class="layer-check-label" for="chk-${layer.id}">
                   <input type="checkbox" id="chk-${layer.id}" class="layer-checkbox" ${layer.visible ? 'checked' : ''} onchange="window.LayerCatalog.toggleLayer('${layer.id}', this.checked)">
-                  <span class="layer-legend-swatch" style="background:${layer.color}"></span>
+                  <span class="layer-legend-swatch" aria-hidden="true" style="background:${layer.color}"></span>
                   <span class="layer-title-text">${layer.name}</span>
-                  <span class="layer-badge-count">${layer.count || 0}</span>
+                  <span class="layer-badge-count" aria-label="${layer.count || 0} feições">${layer.count || 0}</span>
                 </label>
                 <div class="layer-card-actions">
-                  <button class="layer-mini-btn" title="Centralizar camada no mapa" onclick="window.LayerCatalog.zoomToLayer('${layer.id}')">
-                    <i data-lucide="maximize-2" style="width:13px;height:13px"></i>
+                  <button type="button" class="layer-mini-btn" aria-label="Centralizar camada ${layer.name} no mapa" title="Centralizar camada no mapa" onclick="window.LayerCatalog.zoomToLayer('${layer.id}')">
+                    <i data-lucide="maximize-2" aria-hidden="true" style="width:13px;height:13px"></i>
                   </button>
-                  <button class="layer-mini-btn" title="Abrir Tabela de Atributos" onclick="window.AttributeTable.openLayerTable('${layer.id}')">
-                    <i data-lucide="table-2" style="width:13px;height:13px"></i>
+                  <button type="button" class="layer-mini-btn" aria-label="Abrir tabela de atributos de ${layer.name}" title="Abrir Tabela de Atributos" onclick="window.AttributeTable.openLayerTable('${layer.id}')">
+                    <i data-lucide="table-2" aria-hidden="true" style="width:13px;height:13px"></i>
                   </button>
                 </div>
               </div>
               <div class="layer-controls-row">
                 <div class="layer-slider-wrapper">
-                  <span class="layer-slider-label">Opacidade</span>
-                  <input type="range" min="0" max="1" step="0.05" value="${layer.opacity}" class="layer-opacity-slider" oninput="window.LayerCatalog.setOpacity('${layer.id}', this.value)">
+                  <label class="layer-slider-label" for="opacity-${layer.id}">Opacidade</label>
+                  <input id="opacity-${layer.id}" type="range" min="0" max="1" step="0.05" value="${layer.opacity}" class="layer-opacity-slider" aria-label="Ajustar opacidade de ${layer.name}" oninput="window.LayerCatalog.setOpacity('${layer.id}', this.value)">
                 </div>
               </div>
+              ${sourceHtml}
             </div>
           </div>
         </div>

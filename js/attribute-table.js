@@ -116,7 +116,7 @@ class AttributeTable {
 
     const layers = this.layerCatalog.layers;
     layerSelect.innerHTML = `
-      <option value="aldeias" ${this.currentLayerId === 'aldeias' ? 'selected' : ''}>Aldeias Indígenas Participantes do Projetos (${layers.aldeias ? layers.aldeias.count : 28})</option>
+      <option value="aldeias" ${this.currentLayerId === 'aldeias' ? 'selected' : ''}>Aldeias Indígenas Participantes do Projetos (${layers.aldeias ? layers.aldeias.count : 15})</option>
       <option value="massaDeAgua" ${this.currentLayerId === 'massaDeAgua' ? 'selected' : ''}>Recursos Hídricos que Banham a Área de Estudo (${layers.massaDeAgua ? layers.massaDeAgua.count : 250})</option>
       <option value="terrasIndigenas" ${this.currentLayerId === 'terrasIndigenas' ? 'selected' : ''}>Territórios Indígenas (${layers.terrasIndigenas ? layers.terrasIndigenas.count : 4})</option>
     `;
@@ -139,7 +139,10 @@ class AttributeTable {
     const drawer = document.getElementById("attribute-table-drawer");
     if (drawer) drawer.classList.add("open");
     const btn = document.getElementById("btn-toggle-table");
-    if (btn) btn.classList.add("active");
+    if (btn) {
+      btn.classList.add("active");
+      btn.setAttribute("aria-expanded", "true");
+    }
     this.renderTable();
   }
 
@@ -148,7 +151,10 @@ class AttributeTable {
     const drawer = document.getElementById("attribute-table-drawer");
     if (drawer) drawer.classList.remove("open");
     const btn = document.getElementById("btn-toggle-table");
-    if (btn) btn.classList.remove("active");
+    if (btn) {
+      btn.classList.remove("active");
+      btn.setAttribute("aria-expanded", "false");
+    }
   }
 
   toggle() {
@@ -212,9 +218,9 @@ class AttributeTable {
       <table class="data-table">
         <thead>
           <tr>
-            <th style="width:35px">#</th>
-            ${columns.map(c => `<th onclick="window.AttributeTable.sortBy('${c.key}')" title="Clique para ordenar • Click to sort">${c.label} ${this.sortColumn === c.key ? (this.sortAsc ? '▲' : '▼') : ''}</th>`).join("")}
-            <th style="width:75px">Ações</th>
+            <th scope="col" style="width:35px">#</th>
+            ${columns.map(c => `<th scope="col" tabindex="0" role="columnheader" aria-sort="${this.sortColumn === c.key ? (this.sortAsc ? 'ascending' : 'descending') : 'none'}" onclick="window.AttributeTable.sortBy('${c.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.AttributeTable.sortBy('${c.key}');}" title="Clique ou pressione Enter para ordenar">${c.label} ${this.sortColumn === c.key ? (this.sortAsc ? '▲' : '▼') : ''}</th>`).join("")}
+            <th scope="col" style="width:75px">Ações</th>
           </tr>
         </thead>
         <tbody>
@@ -223,10 +229,10 @@ class AttributeTable {
     displayFeatures.forEach((f, idx) => {
       html += `
         <tr data-feature-id="${f._id}" onclick="window.AttributeTable.selectRow(this, '${f._id}')">
-          <td style="color:#a8a29e;font-family:var(--font-mono)">${idx + 1}</td>
+          <td style="color:#b8b2ad;font-family:var(--font-mono)">${idx + 1}</td>
           ${columns.map(c => `<td>${this.formatCellValue(f.properties[c.key])}</td>`).join("")}
           <td>
-            <button class="layer-mini-btn" style="background:#ea580c;color:#fff;padding:2px 8px;font-weight:700;border-radius:4px" title="Zoom na feição • Zoom to feature" onclick="event.stopPropagation(); window.AttributeTable.zoomToFeature('${this.currentLayerId}', ${idx})">
+            <button type="button" class="layer-mini-btn" style="background:#c2410c;color:#fff;padding:2px 8px;font-weight:700;border-radius:4px;width:auto" aria-label="Centralizar mapa no registro ${idx + 1}" title="Zoom na feição • Zoom to feature" onclick="event.stopPropagation(); window.AttributeTable.zoomToFeature('${this.currentLayerId}', ${idx})">
               Zoom
             </button>
           </td>
@@ -256,8 +262,9 @@ class AttributeTable {
         { key: "nommunic", label: "Município" },
         { key: "nomuf", label: "UF" },
         { key: "populacao_estimada", label: "População" },
-        { key: "coord_lat_deg", label: "Latitude" },
-        { key: "coord_long_deg", label: "Longitude" },
+        { key: "coord_lat_deg", label: "Lat. aprox." },
+        { key: "coord_long_deg", label: "Long. aprox." },
+        { key: "fonte_oficial", label: "Fonte" },
         { key: "datum_oficial", label: "Datum" }
       ];
     }

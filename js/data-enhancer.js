@@ -152,16 +152,16 @@ const ETNO_KNOWLEDGE_BASE = {
  * [EN] SIRGAS 2000 GEODETIC CONVERTERS (DMS & UTM PROJECTION)
  * =============================================================================
  */
-function toSIRGAS2000DMS(deg, isLat) {
+function toSIRGAS2000DMSApprox(deg, isLat) {
   if (deg === null || deg === undefined || isNaN(deg)) return "N/D";
   const absolute = Math.abs(deg);
   const degrees = Math.floor(absolute);
-  const minutesNotTruncated = (absolute - degrees) * 60;
-  const minutes = Math.floor(minutesNotTruncated);
-  const seconds = Math.floor((minutesNotTruncated - minutes) * 60);
+  const minutes = Math.round((absolute - degrees) * 60);
+  const adjDeg = minutes === 60 ? degrees + 1 : degrees;
+  const adjMin = minutes === 60 ? 0 : minutes;
 
-  let direction = isLat ? (deg >= 0 ? "N" : "S") : (deg >= 0 ? "E" : "W");
-  return `${degrees}° ${String(minutes).padStart(2, '0')}' ${String(seconds).padStart(2, '0')}" ${direction}`;
+  const direction = isLat ? (deg >= 0 ? "N" : "S") : (deg >= 0 ? "E" : "W");
+  return `~${adjDeg}° ${String(adjMin).padStart(2, '0')}' ${direction}`;
 }
 
 function getSIRGAS2000UTM(lng, lat) {
@@ -268,6 +268,7 @@ window.enhanceTerraIndigenaFeature = function(props) {
     p.superficie_ha_formatada = p.superficie ? Number(p.superficie).toLocaleString('pt-BR') + " ha" : "N/D";
   }
 
+  p.fonte_oficial = "FUNAI — Geoprocessamento e Mapas (com referência IBGE)";
   p.datum_oficial = "SIRGAS 2000 (EPSG: 4674)";
   return p;
 };
@@ -322,11 +323,15 @@ window.enhanceAldeiaFeature = function(props, coords) {
   p.descricao_detalhada = cleanAccents(p.descricao_detalhada || "Aldeia indígena atendida pelo Projeto Energia Limpa.");
 
   p.datum_oficial = "SIRGAS 2000 (EPSG: 4674)";
+  p.fonte_oficial = "FUNAI (localização aproximada)";
+  p.aviso_sensibilidade = "Localização aproximada para fins informativos e educacionais • Sem dados pessoais de moradores • Fonte oficial: FUNAI";
+  // [PT-BR] Minimização de precisão na exibição (dados de povos originários): 3 casas decimais (~110 m) e DMS sem segundos
+  // [EN] Display precision minimization (Indigenous communities): 3 decimal places (~110 m) and DMS without seconds
   if (lng !== null && lat !== null) {
-    p.coord_lat_deg = lat.toFixed(5) + "°";
-    p.coord_long_deg = lng.toFixed(5) + "°";
-    p.coord_lat_dms = toSIRGAS2000DMS(lat, true);
-    p.coord_long_dms = toSIRGAS2000DMS(lng, false);
+    p.coord_lat_deg = `~${lat.toFixed(3)}°`;
+    p.coord_long_deg = `~${lng.toFixed(3)}°`;
+    p.coord_lat_dms = toSIRGAS2000DMSApprox(lat, true);
+    p.coord_long_dms = toSIRGAS2000DMSApprox(lng, false);
     p.utm_sirgas = getSIRGAS2000UTM(lng, lat);
   }
 
@@ -361,7 +366,7 @@ window.enhanceMassaDaguaFeature = function(props) {
     p.perimetro_km_formatado = !isNaN(per) ? `${per.toFixed(2)} km` : `${p.nuperimkm} km`;
   }
 
-  p.fonte_oficial = "Agência Nacional de Águas (ANA) • BHO 2019";
+  p.fonte_oficial = "ANA (BHO / Dados Abertos) e base hidrografia Amazônia Legal (origem complementar pendente de confirmação)";
   p.datum_oficial = "SIRGAS 2000 (EPSG: 4674)";
   return p;
 };

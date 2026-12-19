@@ -84,7 +84,7 @@ class App {
     this.setupSearch();
     this.setupKeyboardShortcuts();
 
-    // 7. [PT-BR] Carregamento Assíncrono dos Dados Vetoriais GeoJSON
+    // 8. [PT-BR] Carregamento Assíncrono dos Dados Vetoriais GeoJSON
     //    [EN] Asynchronous Loading of GeoJSON Vector Datasets
     try {
       await this.layerCatalog.loadAllLayers();
@@ -177,13 +177,17 @@ class App {
         const targetTab = btn.dataset.tab;
         const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
-        tabBtns.forEach(b => b.classList.remove("active"));
+        tabBtns.forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
         contents.forEach(c => {
           c.classList.remove("active");
           c.classList.remove("fullscreen-mobile-open");
         });
 
         btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
         const targetEl = document.getElementById(`tab-${targetTab}`);
 
         if (targetEl) {
@@ -196,8 +200,8 @@ class App {
               sidebar.classList.remove("bottom-sheet-open");
               targetEl.classList.add("fullscreen-mobile-open");
             } else {
-              // Abre camadas ou estatísticas como bottom sheet de 40vh
-              // Open layers or statistics as 40vh bottom sheet
+              // Abre camadas ou estatísticas como bottom sheet de 55vh
+              // Open layers or statistics as 55vh bottom sheet
               sidebar.classList.add("bottom-sheet-open");
             }
           }
@@ -223,9 +227,13 @@ class App {
         // Reset active tab to layers
         const firstTab = document.querySelector('.sidebar-tab-btn[data-tab="layers"]');
         if (firstTab) {
-          tabBtns.forEach(b => b.classList.remove("active"));
+          tabBtns.forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
           contents.forEach(c => c.classList.remove("active"));
           firstTab.classList.add("active");
+          firstTab.setAttribute("aria-selected", "true");
           const layersEl = document.getElementById("tab-layers");
           if (layersEl) layersEl.classList.add("active");
         }
@@ -238,6 +246,8 @@ class App {
     if (closeSheetBtn && sidebar) {
       closeSheetBtn.addEventListener("click", () => {
         sidebar.classList.remove("bottom-sheet-open");
+        const toggleBtn = document.getElementById("btn-toggle-sidebar");
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
       });
     }
   }
@@ -260,16 +270,19 @@ class App {
         const isOpen = sidebar.classList.contains("bottom-sheet-open");
         if (isOpen) {
           sidebar.classList.remove("bottom-sheet-open");
+          toggleBtn.setAttribute("aria-expanded", "false");
         } else {
           // Garante que uma aba esteja visível ao abrir
           // Ensure active tab is displayed upon opening
           const activeTabBtn = document.querySelector(".sidebar-tab-btn.active") || document.querySelector('.sidebar-tab-btn[data-tab="layers"]');
           if (activeTabBtn) activeTabBtn.click();
           sidebar.classList.add("bottom-sheet-open");
+          toggleBtn.setAttribute("aria-expanded", "true");
         }
       } else {
         container.classList.toggle("sidebar-collapsed");
         const isCollapsed = container.classList.contains("sidebar-collapsed");
+        toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
         toggleBtn.setAttribute("title", isCollapsed ? "Expandir Painel Lateral • Expand Sidebar" : "Recolher Painel Lateral • Collapse Sidebar");
       }
       setTimeout(() => {
@@ -423,6 +436,16 @@ class App {
    * [EN] GLOBAL SEARCH AUTOCOMPLETE SETUP
    * ===========================================================================
    */
+  escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
+  }
+
   setupSearch() {
     const input = document.getElementById("global-search-input");
     const dropdown = document.getElementById("search-results-dropdown");
@@ -430,10 +453,15 @@ class App {
 
     if (!input || !dropdown) return;
 
+    const closeDropdown = () => {
+      dropdown.style.display = "none";
+      input.setAttribute("aria-expanded", "false");
+    };
+
     input.addEventListener("input", e => {
       const q = e.target.value.toLowerCase().trim();
       if (!q) {
-        dropdown.style.display = "none";
+        closeDropdown();
         if (clearBtn) clearBtn.style.display = "none";
         return;
       }
@@ -447,41 +475,69 @@ class App {
       ).slice(0, 12);
 
       if (matches.length === 0) {
-        dropdown.innerHTML = `<div style="padding:1rem;color:#a8a29e;text-align:center">Nenhum resultado para "${q}".</div>`;
+        dropdown.innerHTML = `<div style="padding:1rem;color:#b8b2ad;text-align:center">Nenhum resultado para "${this.escapeHtml(q)}".</div>`;
       } else {
         dropdown.innerHTML = matches.map((m, idx) => `
-          <div class="search-result-item" data-idx="${idx}">
+          <div class="search-result-item" role="option" tabindex="0" data-idx="${idx}">
             <div class="search-item-info">
-              <strong>${m.title}</strong>
-              <span>${m.subtitle}</span>
+              <strong>${this.escapeHtml(m.title)}</strong>
+              <span>${this.escapeHtml(m.subtitle)}</span>
             </div>
-            <span class="search-item-tag">${m.type}</span>
+            <span class="search-item-tag">${this.escapeHtml(m.type)}</span>
           </div>
         `).join("");
 
         dropdown.querySelectorAll(".search-result-item").forEach((el, idx) => {
-          el.addEventListener("click", () => {
+          const selectItem = () => {
             const item = matches[idx];
             this.handleSearchSelection(item);
-            dropdown.style.display = "none";
+            closeDropdown();
+          };
+          el.addEventListener("click", selectItem);
+          el.addEventListener("keydown", ev => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              selectItem();
+            } else if (ev.key === "ArrowDown") {
+              ev.preventDefault();
+              const next = el.nextElementSibling;
+              if (next) next.focus();
+            } else if (ev.key === "ArrowUp") {
+              ev.preventDefault();
+              const prev = el.previousElementSibling;
+              if (prev) prev.focus();
+              else input.focus();
+            }
           });
         });
       }
 
       dropdown.style.display = "block";
+      input.setAttribute("aria-expanded", "true");
+    });
+
+    input.addEventListener("keydown", ev => {
+      if (ev.key === "ArrowDown" && dropdown.style.display === "block") {
+        const first = dropdown.querySelector(".search-result-item");
+        if (first) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
         input.value = "";
-        dropdown.style.display = "none";
+        closeDropdown();
         clearBtn.style.display = "none";
+        input.focus();
       });
     }
 
     document.addEventListener("click", e => {
       if (!e.target.closest(".header-search-box")) {
-        dropdown.style.display = "none";
+        closeDropdown();
       }
     });
   }
@@ -523,8 +579,12 @@ class App {
         if (this.exportTools) this.exportTools.closeExportModal();
         const qrModal = document.getElementById("modal-qr-code");
         if (qrModal) qrModal.classList.remove("open");
+        const dictEl = document.getElementById("tab-metadata");
+        if (dictEl) dictEl.classList.remove("fullscreen-mobile-open");
         const dd = document.getElementById("search-results-dropdown");
         if (dd) dd.style.display = "none";
+        const searchIn = document.getElementById("global-search-input");
+        if (searchIn) searchIn.setAttribute("aria-expanded", "false");
       } else if (e.key === "t" && e.altKey) {
         if (this.attributeTable) this.attributeTable.toggle();
       }

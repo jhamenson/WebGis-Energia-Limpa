@@ -6,7 +6,7 @@
        [EN] METADATA & DOCUMENT CONFIGURATION
        ========================================================================= -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Projeto: Energia Limpa, Vida Sustentável</title>
   <meta name="description" content="WebGIS Territorial e Socioambiental do Projeto: Energia Limpa, Vida Sustentável. Elaboração feita por Jhamenson Nascimento. Mapeamento das Áreas de Pesquisa, Terras Indígenas, Aldeias e Recursos Hídricos em SIRGAS 2000.">
 
@@ -35,11 +35,14 @@
        [PT-BR] ESTILOS CUSTOMIZADOS MOBILE-FIRST (v3.5)
        [EN] CUSTOM MOBILE-FIRST STYLESHEETS (v3.5)
        ========================================================================= -->
-  <link rel="stylesheet" href="css/main.css?v=3.5">
-  <link rel="stylesheet" href="css/map.css?v=3.5">
-  <link rel="stylesheet" href="css/components.css?v=3.5">
+  <link rel="stylesheet" href="css/main.css?v=3.6">
+  <link rel="stylesheet" href="css/map.css?v=3.6">
+  <link rel="stylesheet" href="css/components.css?v=3.6">
 </head>
 <body>
+  <!-- [PT-BR] Link de salto para acessibilidade por teclado (LBI / WCAG) -->
+  <!-- [EN] Skip link for keyboard accessibility -->
+  <a href="#map1" class="skip-link">Pular para o mapa interativo</a>
 
   <div id="app-container">
     <!-- ====================================================================
@@ -49,11 +52,11 @@
     <header class="geoportal-header">
       <div class="brand-section">
         <!-- Botão de Recolher/Expandir Barra Lateral / Sidebar Toggle Button -->
-        <button id="btn-toggle-sidebar" class="brand-toggle-btn" title="Expandir/Recolher Painel Lateral • Toggle Sidebar">
-          <i data-lucide="panel-left"></i>
+        <button id="btn-toggle-sidebar" type="button" class="brand-toggle-btn" aria-label="Expandir ou recolher painel lateral de camadas" aria-expanded="false" aria-controls="geoportal-sidebar" title="Expandir/Recolher Painel Lateral • Toggle Sidebar">
+          <i data-lucide="panel-left" aria-hidden="true"></i>
         </button>
         <!-- Logo Oficial do Projeto / Official Project Logo -->
-        <img src="assets/logo.png" alt="Logo Projeto: Energia Limpa, Vida Sustentável" class="brand-logo-img">
+        <img src="assets/logo.png" alt="Logotipo do Projeto Energia Limpa, Vida Sustentável" class="brand-logo-img">
         <div class="brand-text">
           <h1>Projeto: Energia Limpa, Vida Sustentável</h1>
           <p>Mapeamento das Áreas de Pesquisa • Calha Norte & Complexo do Oiapoque</p>
@@ -62,32 +65,32 @@
 
       <!-- [PT-BR] BARRA DE BUSCA GLOBAL (ALDEIAS, TERRAS INDÍGENAS, RIOS) -->
       <!-- [EN] GLOBAL SEARCH AUTOCOMPLETE (VILLAGES, INDIGENOUS LANDS, RIVERS) -->
-      <div class="header-search-box">
+      <div class="header-search-box" role="search" aria-label="Busca no mapa">
         <div class="search-input-wrapper">
-          <input type="text" id="global-search-input" class="header-search-input" placeholder="Buscar" autocomplete="off">
-          <button id="search-clear-btn" class="search-clear-btn" title="Limpar busca • Clear search">
-            <i data-lucide="x"></i>
+          <input type="text" id="global-search-input" class="header-search-input" placeholder="Buscar" aria-label="Buscar aldeia, terra indígena ou rio" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results-dropdown" autocomplete="off">
+          <button id="search-clear-btn" type="button" class="search-clear-btn" aria-label="Limpar busca" title="Limpar busca • Clear search">
+            <i data-lucide="x" aria-hidden="true"></i>
           </button>
         </div>
-        <div id="search-results-dropdown" class="search-results-dropdown"></div>
+        <div id="search-results-dropdown" class="search-results-dropdown" role="listbox" aria-label="Resultados da busca"></div>
       </div>
 
       <!-- [PT-BR] BOTÕES DE AÇÃO DO CABEÇALHO (TABELA, QR CODE, EXPORTAÇÃO) -->
       <!-- [EN] HEADER ACTION CONTROLS (TABLE, QR CODE, EXPORT) -->
       <div class="header-actions">
         <!-- Botão QR Code de Acesso Rápido / Quick Access QR Code Button -->
-        <button id="btn-open-qr-modal" class="header-btn" title="QR Code de Acesso Rápido • Quick Access QR Code">
-          <i data-lucide="qr-code"></i> <span>QR Code</span>
+        <button id="btn-open-qr-modal" type="button" class="header-btn" aria-label="Abrir QR Code de acesso rápido ao WebGIS" title="QR Code de Acesso Rápido • Quick Access QR Code">
+          <i data-lucide="qr-code" aria-hidden="true"></i> <span>QR Code</span>
         </button>
 
         <!-- Botão Tabela de Atributos / Attribute Table Button -->
-        <button id="btn-toggle-table" class="header-btn" title="Abrir Tabela de Atributos • Open Attribute Table">
-          <i data-lucide="table-2"></i> <span>Tabela</span>
+        <button id="btn-toggle-table" type="button" class="header-btn" aria-label="Abrir tabela de atributos geoespaciais" aria-expanded="false" aria-controls="attribute-table-drawer" title="Abrir Tabela de Atributos • Open Attribute Table">
+          <i data-lucide="table-2" aria-hidden="true"></i> <span>Tabela</span>
         </button>
 
         <!-- Botão Exportar Mapa Cartográfico / Export Map Button -->
-        <button id="btn-print-map" class="header-btn primary" title="Exportar Mapa Cartográfico (PNG / PDF) • Export Map">
-          <i data-lucide="printer"></i> <span>Exportar</span>
+        <button id="btn-print-map" type="button" class="header-btn primary" aria-label="Exportar mapa em PNG ou PDF" title="Exportar Mapa Cartográfico (PNG / PDF) • Export Map">
+          <i data-lucide="printer" aria-hidden="true"></i> <span>Exportar</span>
         </button>
       </div>
     </header>
@@ -96,27 +99,27 @@
          [PT-BR] BARRA LATERAL / GAVETA INFERIOR (SIDEBAR / BOTTOM SHEET)
          [EN] SIDEBAR / BOTTOM SHEET (RESPONSIVE 40vh MOBILE, 300px TABLET, 380px DESKTOP)
          ==================================================================== -->
-    <aside id="geoportal-sidebar" class="geoportal-sidebar">
+    <aside id="geoportal-sidebar" class="geoportal-sidebar" aria-label="Painel lateral de camadas, estatísticas e informações">
       <!-- Alça de Controle no Mobile / Mobile Bottom Sheet Drag Handle -->
       <div class="bottom-sheet-handle-bar">
-        <div class="bottom-sheet-drag-pill"></div>
-        <button id="btn-close-bottom-sheet" class="bottom-sheet-close-btn" title="Recolher Painel • Collapse Panel">
-          <i data-lucide="chevron-down"></i>
+        <div class="bottom-sheet-drag-pill" aria-hidden="true"></div>
+        <button id="btn-close-bottom-sheet" type="button" class="bottom-sheet-close-btn" aria-label="Recolher painel lateral" title="Recolher Painel • Collapse Panel">
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
         </button>
       </div>
 
       <!-- Abas de Navegação / Navigation Tabs (Camadas, Estatísticas, Dicionário) -->
-      <nav class="sidebar-nav-tabs">
-        <button class="sidebar-tab-btn active" data-tab="layers" title="Catálogo de Camadas • Layer Catalog">
-          <i data-lucide="layers"></i>
+      <nav class="sidebar-nav-tabs" role="tablist" aria-label="Seções do painel">
+        <button id="tab-btn-layers" type="button" class="sidebar-tab-btn active" data-tab="layers" role="tab" aria-selected="true" aria-controls="tab-layers" title="Catálogo de Camadas • Layer Catalog">
+          <i data-lucide="layers" aria-hidden="true"></i>
           <span>Camadas</span>
         </button>
-        <button class="sidebar-tab-btn" data-tab="stats" title="Estatísticas e Painel Territorial • Territorial Analytics">
-          <i data-lucide="bar-chart-3"></i>
+        <button id="tab-btn-stats" type="button" class="sidebar-tab-btn" data-tab="stats" role="tab" aria-selected="false" aria-controls="tab-stats" title="Estatísticas e Painel Territorial • Territorial Analytics">
+          <i data-lucide="bar-chart-3" aria-hidden="true"></i>
           <span>Estatísticas</span>
         </button>
-        <button class="sidebar-tab-btn" data-tab="metadata" title="Dicionário de Etnias & Rios • Ethnicity & River Dictionary">
-          <i data-lucide="book-open"></i>
+        <button id="tab-btn-metadata" type="button" class="sidebar-tab-btn" data-tab="metadata" role="tab" aria-selected="false" aria-controls="tab-metadata" title="Dicionário de Etnias & Rios • Ethnicity & River Dictionary">
+          <i data-lucide="book-open" aria-hidden="true"></i>
           <span>Dicionário</span>
         </button>
       </nav>
@@ -125,7 +128,7 @@
            [PT-BR] ABA 1: CATÁLOGO DE CAMADAS ESPACIAIS
            [EN] TAB 1: SPATIAL LAYER CATALOG
            ================================================================== -->
-      <div id="tab-layers" class="sidebar-tab-content active">
+      <div id="tab-layers" class="sidebar-tab-content active" role="tabpanel" aria-labelledby="tab-btn-layers">
         <div class="section-header">
           <h2><i data-lucide="layers-2"></i> Camadas Cartográficas</h2>
           <span class="badge badge-subtle">SIRGAS 2000</span>
@@ -142,12 +145,12 @@
            [PT-BR] ABA 2: PAINEL TERRITORIAL & ESTATÍSTICAS
            [EN] TAB 2: TERRITORIAL ANALYTICS & DEMOGRAPHIC STATS
            ================================================================== -->
-      <div id="tab-stats" class="sidebar-tab-content">
+      <div id="tab-stats" class="sidebar-tab-content" role="tabpanel" aria-labelledby="tab-btn-stats">
         <div class="section-header">
-          <h2><i data-lucide="pie-chart"></i> Painel Territorial & Demográfico</h2>
+          <h2><i data-lucide="pie-chart" aria-hidden="true"></i> Painel Territorial & Demográfico</h2>
         </div>
         <p class="section-description">
-          Indicadores consolidados das Terras Indígenas e aldeias das áreas de estudo.
+          Indicadores consolidados calculados localmente no navegador. Valores estimados e informativos (fontes: FUNAI, IBGE e ANA).
         </p>
 
         <!-- Cards de Indicadores Chave / KPI Metric Cards -->
@@ -235,11 +238,11 @@
            [PT-BR] ABA 3: DICIONÁRIO DE ETNIAS & RIOS (MODAL NO MOBILE)
            [EN] TAB 3: ETHNICITY & RIVER DICTIONARY (FULLSCREEN MODAL ON MOBILE)
            ================================================================== -->
-      <div id="tab-metadata" class="sidebar-tab-content">
+      <div id="tab-metadata" class="sidebar-tab-content" role="tabpanel" aria-labelledby="tab-btn-metadata">
         <div class="section-header">
-          <h2><i data-lucide="book-open"></i> Dicionário de Etnias & Rios</h2>
-          <button id="btn-close-dict-modal" class="modal-close-btn dict-mobile-close" title="Fechar Dicionário • Close Dictionary">
-            <i data-lucide="x"></i>
+          <h2><i data-lucide="book-open" aria-hidden="true"></i> Dicionário de Etnias & Rios</h2>
+          <button id="btn-close-dict-modal" type="button" class="modal-close-btn dict-mobile-close" aria-label="Fechar dicionário" title="Fechar Dicionário • Close Dictionary">
+            <i data-lucide="x" aria-hidden="true"></i>
           </button>
         </div>
 
@@ -327,6 +330,21 @@
           </div>
         </div>
       </div>
+
+      <!-- [PT-BR] RODAPÉ INSTITUCIONAL, RESPONSÁVEL, CONTATO E LINKS LEGAIS -->
+      <!-- [EN] INSTITUTIONAL FOOTER: RESPONSIBLE PARTY, CONTACT & LEGAL LINKS -->
+      <footer class="sidebar-legal-footer" aria-label="Informações legais e responsável">
+        <div class="legal-footer-line">
+          <strong>Energia Limpa, Vida Sustentável</strong> • Resp.: Jhamenson Nascimento
+        </div>
+        <div class="legal-footer-links-row">
+          <a href="privacidade.html">Privacidade</a>
+          <span aria-hidden="true">•</span>
+          <a href="termos.html">Termos de Uso</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://github.com/jhamenson/WebGis-Energia-Limpa/issues" target="_blank" rel="noopener noreferrer">Contato</a>
+        </div>
+      </footer>
     </aside>
 
     <!-- ====================================================================
@@ -342,28 +360,28 @@
             <span class="map-title-label">Base Territorial & Comunidades do Projeto</span>
           </div>
           <!-- Instância Leaflet do Mapa / Leaflet Map Container -->
-          <div id="map1" class="leaflet-map-instance"></div>
+          <div id="map1" class="leaflet-map-instance" role="region" aria-label="Mapa interativo — Projeto Energia Limpa, Vida Sustentável. Use as setas do teclado para mover e mais ou menos para zoom." tabindex="0"></div>
         </div>
       </div>
 
       <!-- [PT-BR] FERRAMENTAS FLUTUANTES DO MAPA (ZOOM, CENTRALIZAR, GPS) -->
       <!-- [EN] FLOATING MAP NAVIGATION TOOLS (ZOOM, RE-CENTER, GPS) -->
-      <div class="map-floating-tools">
+      <div class="map-floating-tools" role="group" aria-label="Controles de navegação do mapa">
         <div class="floating-btn-group">
-          <button id="btn-zoom-in" class="map-control-btn" title="Aproximar Zoom (Zoom In)">
-            <i data-lucide="plus"></i>
+          <button id="btn-zoom-in" type="button" class="map-control-btn" aria-label="Aproximar zoom do mapa" title="Aproximar Zoom (Zoom In)">
+            <i data-lucide="plus" aria-hidden="true"></i>
           </button>
-          <button id="btn-zoom-out" class="map-control-btn" title="Afastar Zoom (Zoom Out)">
-            <i data-lucide="minus"></i>
+          <button id="btn-zoom-out" type="button" class="map-control-btn" aria-label="Afastar zoom do mapa" title="Afastar Zoom (Zoom Out)">
+            <i data-lucide="minus" aria-hidden="true"></i>
           </button>
         </div>
 
         <div class="floating-btn-group">
-          <button id="btn-reset-view" class="map-control-btn" title="Enquadrar Áreas de Pesquisa (Reset View)">
-            <i data-lucide="home"></i>
+          <button id="btn-reset-view" type="button" class="map-control-btn" aria-label="Centralizar visualização nas áreas de estudo" title="Enquadrar Áreas de Pesquisa (Reset View)">
+            <i data-lucide="home" aria-hidden="true"></i>
           </button>
-          <button id="btn-locate-user" class="map-control-btn" title="Minha Localização GPS (Locate Me)">
-            <i data-lucide="crosshair"></i>
+          <button id="btn-locate-user" type="button" class="map-control-btn" aria-label="Mostrar minha localização aproximada via GPS (uso local)" title="Minha Localização GPS (Locate Me)">
+            <i data-lucide="crosshair" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -371,10 +389,10 @@
       <!-- [PT-BR] MONITOR DE COORDENADAS GEODÉSICAS & SIRGAS 2000 -->
       <!-- [EN] REAL-TIME GEODETIC COORDINATES MONITOR & SIRGAS 2000 -->
       <div class="coord-control-container">
-        <button id="btn-coord-toggle" class="floating-coord-btn" title="Exibir / Ocultar Coordenadas • Show/Hide Coordinates">
-          <i data-lucide="map-pin"></i>
+        <button id="btn-coord-toggle" type="button" class="floating-coord-btn" aria-label="Exibir ou ocultar painel de coordenadas SIRGAS 2000" aria-expanded="false" aria-controls="coord-popover-box" title="Exibir / Ocultar Coordenadas • Show/Hide Coordinates">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
           <span id="coord-btn-preview">SIRGAS 2000</span>
-          <i data-lucide="chevron-up" class="coord-arrow-icon"></i>
+          <i data-lucide="chevron-up" class="coord-arrow-icon" aria-hidden="true"></i>
         </button>
 
         <div id="coord-popover-box" class="coord-popover-box">
@@ -403,59 +421,59 @@
         </div>
       </div>
 
-      <!-- [PT-BR] SELETOR DE MAPAS BASE (BASEMAP SWITCHER) -->
-      <!-- [EN] BASEMAP SELECTOR MENU & OPTIONS -->
+      <!-- [PT-BR] SELETOR DE MAPAS BASE (ESRI & OPENTOPOMAP — SEM TILES DIRETOS GOOGLE) -->
+      <!-- [EN] COMPLIANT BASEMAP SELECTOR MENU (ESRI & OPENTOPOMAP) -->
       <div class="basemap-control-container">
-        <button id="btn-basemap-toggle" class="floating-basemap-btn" title="Opções de Visualização de Mapas • Basemap Options">
-          <i data-lucide="layers"></i>
+        <button id="btn-basemap-toggle" type="button" class="floating-basemap-btn" aria-label="Selecionar tipo de mapa base" aria-expanded="false" aria-controls="basemap-dropdown-menu" title="Opções de Visualização de Mapas • Basemap Options">
+          <i data-lucide="layers" aria-hidden="true"></i>
           <span id="active-basemap-label">Tipo de visualização</span>
-          <i data-lucide="chevron-up" class="basemap-arrow-icon"></i>
+          <i data-lucide="chevron-up" class="basemap-arrow-icon" aria-hidden="true"></i>
         </button>
 
-        <div id="basemap-dropdown-menu" class="basemap-menu-popover">
+        <div id="basemap-dropdown-menu" class="basemap-menu-popover" role="menu" aria-label="Opções de mapa base">
           <div class="basemap-menu-header">
-            <i data-lucide="globe" style="width:13px;height:13px;color:#ea580c"></i>
+            <i data-lucide="globe" aria-hidden="true" style="width:13px;height:13px;color:#fb923c"></i>
             <span>Visualização de Mapa Base</span>
           </div>
           <div class="basemap-menu-items">
-            <!-- 1. Google Híbrido HD (Padrão / Default) -->
-            <button class="basemap-menu-item active" data-basemap="googleHybrid">
-              <i data-lucide="sparkles" style="color:#38bdf8"></i>
+            <!-- 1. Esri Satélite Híbrido (Padrão / Default) -->
+            <button type="button" class="basemap-menu-item active" data-basemap="esriHybrid" role="menuitemradio" aria-checked="true">
+              <i data-lucide="sparkles" aria-hidden="true" style="color:#38bdf8"></i>
               <div class="basemap-item-text">
-                <strong>Google Híbrido HD</strong>
-                <span>Satélite de alta resolução com vias e rótulos</span>
+                <strong>Esri Satélite Híbrido</strong>
+                <span>Imagem de satélite com limites e rótulos</span>
               </div>
             </button>
-            <!-- 2. Google Satélite Puro -->
-            <button class="basemap-menu-item" data-basemap="googleSat">
-              <i data-lucide="image" style="color:#0ea5e9"></i>
-              <div class="basemap-item-text">
-                <strong>Google Satélite Puro</strong>
-                <span>Imagem aérea de alta aproximação</span>
-              </div>
-            </button>
-            <!-- 3. Esri Satélite Global -->
-            <button class="basemap-menu-item" data-basemap="satellite">
-              <i data-lucide="globe" style="color:#10b981"></i>
+            <!-- 2. Esri Satélite Global -->
+            <button type="button" class="basemap-menu-item" data-basemap="satellite" role="menuitemradio" aria-checked="false">
+              <i data-lucide="globe" aria-hidden="true" style="color:#10b981"></i>
               <div class="basemap-item-text">
                 <strong>Esri Satélite Global</strong>
-                <span>Cobertura contínua de satélite</span>
+                <span>Cobertura contínua de satélite pura</span>
               </div>
             </button>
-            <!-- 4. Esri Dark Canvas (Tema Escuro Sem Marcas d'Água) -->
-            <button class="basemap-menu-item" data-basemap="dark">
-              <i data-lucide="moon" style="color:#ea580c"></i>
+            <!-- 3. Esri Dark Canvas -->
+            <button type="button" class="basemap-menu-item" data-basemap="dark" role="menuitemradio" aria-checked="false">
+              <i data-lucide="moon" aria-hidden="true" style="color:#fb923c"></i>
               <div class="basemap-item-text">
                 <strong>Esri Dark Canvas</strong>
                 <span>Tema escuro moderno de alto contraste</span>
               </div>
             </button>
-            <!-- 5. Relevo Topográfico OSM -->
-            <button class="basemap-menu-item" data-basemap="topo">
-              <i data-lucide="mountain" style="color:#d97706"></i>
+            <!-- 4. Esri Topográfico -->
+            <button type="button" class="basemap-menu-item" data-basemap="esriTopo" role="menuitemradio" aria-checked="false">
+              <i data-lucide="map" aria-hidden="true" style="color:#34d399"></i>
               <div class="basemap-item-text">
-                <strong>Relevo Topográfico</strong>
-                <span>Curvas de nível e altimetria</span>
+                <strong>Esri Topográfico</strong>
+                <span>Relevo sombreado e hidrografia de referência</span>
+              </div>
+            </button>
+            <!-- 5. Relevo Topográfico OpenTopoMap -->
+            <button type="button" class="basemap-menu-item" data-basemap="topo" role="menuitemradio" aria-checked="false">
+              <i data-lucide="mountain" aria-hidden="true" style="color:#fbbf24"></i>
+              <div class="basemap-item-text">
+                <strong>Relevo OpenTopoMap</strong>
+                <span>Curvas de nível e altimetria (CC-BY-SA)</span>
               </div>
             </button>
           </div>
@@ -467,21 +485,21 @@
          [PT-BR] TABELA DE ATRIBUTOS (MODAL FULLSCREEN MOBILE / GAVETA DESKTOP)
          [EN] ATTRIBUTE TABLE DRAWER (FULLSCREEN MODAL ON MOBILE / RETRACTABLE DRAWER ON DESKTOP)
          ==================================================================== -->
-    <div id="attribute-table-drawer" class="attribute-table-drawer">
+    <div id="attribute-table-drawer" class="attribute-table-drawer" role="dialog" aria-modal="true" aria-label="Tabela de Atributos Geoespaciais">
       <div class="attr-table-header">
         <div class="attr-header-left">
           <div class="table-title">
-            <i data-lucide="database" style="color:#ea580c"></i>
+            <i data-lucide="database" aria-hidden="true" style="color:#fb923c"></i>
             <span>Tabela de Atributos Geoespaciais</span>
           </div>
           <!-- Seletor de Camada / Layer Selector -->
-          <select id="attr-layer-select" class="attr-select" title="Selecionar Camada">
-            <option value="aldeias">Aldeias Indígenas (28 Comunidades / 5 Polos Base)</option>
-            <option value="terrasIndigenas">Terras Indígenas Demarcadas (4 Territórios)</option>
-            <option value="massaDeAgua">Recursos Hídricos & Rios (ANA BHO)</option>
+          <select id="attr-layer-select" class="attr-select" aria-label="Selecionar camada para exibir na tabela" title="Selecionar Camada">
+            <option value="aldeias">Aldeias Indígenas Participantes do Projetos</option>
+            <option value="massaDeAgua">Recursos Hídricos que Banham a Área de Estudo</option>
+            <option value="terrasIndigenas">Territórios Indígenas</option>
           </select>
           <!-- Filtro por Terra Indígena / Filter by Indigenous Land -->
-          <select id="attr-ti-filter" class="attr-select" title="Filtrar por Terra Indígena">
+          <select id="attr-ti-filter" class="attr-select" aria-label="Filtrar registros por Terra Indígena" title="Filtrar por Terra Indígena">
             <option value="all">Todas as Terras Indígenas</option>
             <option value="TI Trombetas/Mapuera">TI Trombetas/Mapuera</option>
             <option value="TI Uaçá">TI Uaçá</option>
@@ -493,16 +511,16 @@
         <div class="attr-header-right">
           <!-- Busca Rápida na Tabela / Quick Table Search -->
           <div class="table-search-box">
-            <i data-lucide="search"></i>
-            <input type="text" id="attr-table-search" placeholder="Filtrar registros..." autocomplete="off">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input type="text" id="attr-table-search" placeholder="Filtrar registros..." aria-label="Filtrar registros da tabela" autocomplete="off">
           </div>
           <!-- Botão Exportar CSV / Export CSV Button -->
-          <button id="btn-export-csv" class="header-btn primary" title="Exportar Tabela em CSV • Export CSV">
-            <i data-lucide="download"></i> <span>CSV</span>
+          <button id="btn-export-csv" type="button" class="header-btn primary" aria-label="Exportar tabela atual em formato CSV" title="Exportar Tabela em CSV • Export CSV">
+            <i data-lucide="download" aria-hidden="true"></i> <span>CSV</span>
           </button>
           <!-- Botão Fechar Tabela / Close Table Button -->
-          <button id="btn-close-table" class="modal-close-btn" title="Fechar Tabela • Close Table">
-            <i data-lucide="x"></i>
+          <button id="btn-close-table" type="button" class="modal-close-btn" aria-label="Fechar tabela de atributos" title="Fechar Tabela • Close Table">
+            <i data-lucide="x" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -515,21 +533,21 @@
        [PT-BR] MODAL DE ACESSO RÁPIDO VIA QR CODE (MOBILE & DESKTOP)
        [EN] QUICK ACCESS QR CODE MODAL (MOBILE & DESKTOP)
        ==================================================================== -->
-  <div id="modal-qr-code" class="modal-backdrop">
+  <div id="modal-qr-code" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-qr-title">
     <div class="modal-dialog" style="max-width: 440px; text-align: center;">
       <div class="modal-header">
-        <div class="modal-title">
-          <i data-lucide="qr-code" style="color:var(--color-terracotta)"></i>
+        <div class="modal-title" id="modal-qr-title">
+          <i data-lucide="qr-code" aria-hidden="true" style="color:#fb923c"></i>
           <span>Acesso WebGIS • QR Code</span>
         </div>
-        <button id="btn-close-qr-modal" class="modal-close-btn" title="Fechar • Close">
-          <i data-lucide="x"></i>
+        <button id="btn-close-qr-modal" type="button" class="modal-close-btn" aria-label="Fechar janela de QR Code" title="Fechar • Close">
+          <i data-lucide="x" aria-hidden="true"></i>
         </button>
       </div>
       <div class="modal-body" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.25rem 1rem;">
         <!-- Card de Exibição do QR Code / QR Code Display Card -->
         <div class="qr-code-display-card" style="background: #ffffff; padding: 12px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); border: 2px solid var(--color-terracotta);">
-          <img src="assets/qrcode_webgis.png" alt="QR Code WebGIS - Projeto: Energia Limpa, Vida Sustentável" style="width: 220px; height: 220px; display: block; border-radius: 4px;">
+          <img src="assets/qrcode_webgis.png" alt="QR Code para acessar o WebGIS Projeto Energia Limpa, Vida Sustentável em dispositivos móveis" style="width: 220px; height: 220px; display: block; border-radius: 4px;">
         </div>
         
         <div style="display: flex; flex-direction: column; gap: 0.35rem; width: 100%;">
@@ -542,15 +560,15 @@
 
         <!-- Campo de Link Direto com Botão de Copiar / Direct Link Field & Copy Button -->
         <div style="display: flex; align-items: center; gap: 0.5rem; width: 100%; background: var(--bg-tertiary); padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
-          <input type="text" id="qr-share-url-input" readonly value="https://jhamenson.github.io/WebGis-Energia-Limpa/" style="flex: 1; background: transparent; border: none; color: var(--color-terracotta-light); font-family: var(--font-mono); font-size: 0.74rem; outline: none;">
-          <button id="btn-copy-webgis-url" class="header-btn" style="padding: 0.3rem 0.6rem; font-size: 0.72rem;" title="Copiar Link • Copy Link">
-            <i data-lucide="copy" style="width: 13px; height: 13px;"></i> <span id="copy-btn-label">Copiar</span>
+          <input type="text" id="qr-share-url-input" readonly aria-label="Endereço direto do WebGIS" value="https://jhamenson.github.io/WebGis-Energia-Limpa/" style="flex: 1; background: transparent; border: none; color: var(--color-terracotta-light); font-family: var(--font-mono); font-size: 0.74rem; outline: none;">
+          <button id="btn-copy-webgis-url" type="button" class="header-btn" aria-label="Copiar link do WebGIS" style="padding: 0.3rem 0.6rem; font-size: 0.72rem;" title="Copiar Link • Copy Link">
+            <i data-lucide="copy" aria-hidden="true" style="width: 13px; height: 13px;"></i> <span id="copy-btn-label">Copiar</span>
           </button>
         </div>
       </div>
       <div class="modal-footer" style="justify-content: center;">
         <a href="assets/qrcode_webgis.png" download="qrcode_webgis_energia_limpa.png" class="header-btn primary" style="text-decoration: none;">
-          <i data-lucide="download"></i> Baixar Imagem QR Code (PNG)
+          <i data-lucide="download" aria-hidden="true"></i> Baixar Imagem QR Code (PNG)
         </a>
       </div>
     </div>
@@ -560,49 +578,49 @@
        [PT-BR] MODAL DE EXPORTAÇÃO CARTOGRÁFICA (PNG / PDF)
        [EN] CARTOGRAPHIC EXPORT MODAL (PNG / PDF)
        ==================================================================== -->
-  <div id="modal-export-map" class="modal-backdrop">
+  <div id="modal-export-map" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-export-title">
     <div class="modal-dialog">
       <div class="modal-header">
-        <div class="modal-title">
-          <i data-lucide="printer" style="color:#ea580c"></i>
+        <div class="modal-title" id="modal-export-title">
+          <i data-lucide="printer" aria-hidden="true" style="color:#fb923c"></i>
           <span>Exportar Mapa Territorial & Socioambiental</span>
         </div>
-        <button id="btn-close-export-modal" class="modal-close-btn" title="Fechar • Close">
-          <i data-lucide="x"></i>
+        <button id="btn-close-export-modal" type="button" class="modal-close-btn" aria-label="Fechar janela de exportação" title="Fechar • Close">
+          <i data-lucide="x" aria-hidden="true"></i>
         </button>
       </div>
       <div class="modal-body">
         <div class="form-group">
-          <label class="form-label">Título Principal do Mapa</label>
+          <label class="form-label" for="export-title-input">Título Principal do Mapa</label>
           <input type="text" id="export-title-input" class="form-input" value="Projeto: Energia Limpa, Vida Sustentável">
         </div>
         <div class="form-group">
-          <label class="form-label">Subtítulo / Localização Geográfica</label>
+          <label class="form-label" for="export-subtitle-input">Subtítulo / Localização Geográfica</label>
           <input type="text" id="export-subtitle-input" class="form-input" value="Calha Norte do Pará • Complexo Territorial do Oiapoque (SIRGAS 2000)">
         </div>
         <div class="form-group">
-          <label class="form-label">Formato de Saída</label>
+          <label class="form-label" for="export-format-select">Formato de Saída</label>
           <select id="export-format-select" class="form-select">
             <option value="png">Imagem Cartográfica de Alta Resolução (PNG - 2x Scale)</option>
             <option value="pdf">Documento Cartográfico em PDF (A4 Paisagem)</option>
           </select>
         </div>
-        <p style="font-size:0.74rem;color:var(--text-muted);background:var(--bg-tertiary);padding:0.75rem;border-radius:var(--radius-sm);line-height:1.4">
-          <i data-lucide="info" style="width:13px;height:13px;vertical-align:middle;color:#ea580c"></i>
-          O mapa será exportado com a <strong>logo oficial do projeto</strong>, <strong>QR Code de acesso online</strong>, coordenadas geodésicas em <strong>SIRGAS 2000</strong>, rosa dos ventos, escala gráfica e fontes oficiais (FUNAI/IBGE/ANA).
+        <p style="font-size:0.74rem;color:var(--text-secondary);background:var(--bg-tertiary);padding:0.75rem;border-radius:var(--radius-sm);line-height:1.45">
+          <i data-lucide="info" aria-hidden="true" style="width:13px;height:13px;vertical-align:middle;color:#fb923c"></i>
+          O mapa será exportado com o <strong>logotipo do projeto</strong>, <strong>QR Code de acesso online</strong>, coordenadas em <strong>SIRGAS 2000</strong>, indicador do norte, fontes oficiais (FUNAI/IBGE/ANA) e atribuição do mapa base ativo. Consulte os <a href="termos.html" style="color:var(--color-terracotta-light)">Termos de Uso</a>.
         </p>
       </div>
       <div class="modal-footer">
-        <button id="btn-cancel-export" class="header-btn" style="background:#24201d;color:#d6d3d1">Cancelar</button>
-        <button id="btn-confirm-export" class="header-btn primary">
-          <i data-lucide="download"></i> Exportar Arquivo
+        <button id="btn-cancel-export" type="button" class="header-btn" style="background:#24201d;color:#fafaf9">Cancelar</button>
+        <button id="btn-confirm-export" type="button" class="header-btn primary">
+          <i data-lucide="download" aria-hidden="true"></i> Exportar Arquivo
         </button>
       </div>
     </div>
   </div>
 
   <!-- Contêiner de Notificações Toast / Toast Notifications Container -->
-  <div id="toast-container" class="toast-container"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ====================================================================
        [PT-BR] BIBLIOTECAS EXTERNAS (CDN)
@@ -621,16 +639,16 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <!-- ====================================================================
-       [PT-BR] MÓDULOS E DATASETS DA APLICAÇÃO (v3.4)
-       [EN] APPLICATION MODULES & DATASETS (v3.4)
+       [PT-BR] MÓDULOS E DATASETS DA APLICAÇÃO (v3.6)
+       [EN] APPLICATION MODULES & DATASETS (v3.6)
        ==================================================================== -->
-  <script src="js/embedded-data.js?v=3.4"></script>
-  <script src="js/data-enhancer.js?v=3.4"></script>
-  <script src="js/map-manager.js?v=3.4"></script>
-  <script src="js/layer-catalog.js?v=3.4"></script>
-  <script src="js/attribute-table.js?v=3.4"></script>
-  <script src="js/analytics-panel.js?v=3.4"></script>
-  <script src="js/export-tools.js?v=3.4"></script>
-  <script src="js/app.js?v=3.4"></script>
+  <script src="js/embedded-data.js?v=3.6"></script>
+  <script src="js/data-enhancer.js?v=3.6"></script>
+  <script src="js/map-manager.js?v=3.6"></script>
+  <script src="js/layer-catalog.js?v=3.6"></script>
+  <script src="js/attribute-table.js?v=3.6"></script>
+  <script src="js/analytics-panel.js?v=3.6"></script>
+  <script src="js/export-tools.js?v=3.6"></script>
+  <script src="js/app.js?v=3.6"></script>
 </body>
 </html>

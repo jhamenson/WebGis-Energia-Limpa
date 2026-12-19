@@ -29,16 +29,17 @@
   --border-medium: rgba(234, 88, 12, 0.35);
   --border-strong: rgba(234, 88, 12, 0.6);
 
-  --color-terracotta: #ea580c;
-  --color-terracotta-light: #fb923c;
+  --color-terracotta: #c2410c;
+  --color-terracotta-hover: #9a3412;
+  --color-terracotta-light: #fdba74;
   --color-ochre: #d97706;
   --color-emerald: #10b981;
   --color-amber: #f59e0b;
   --color-cyan: #0ea5e9;
 
   --text-primary: #fafaf9;
-  --text-secondary: #d6d3d1;
-  --text-muted: #a8a29e;
+  --text-secondary: #e7e5e4;
+  --text-muted: #b8b2ad;
 
   --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -120,6 +121,35 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================================================
+   [PT-BR] ACESSIBILIDADE: LINK DE SALTO & FOCO VISÍVEL (LBI / WCAG)
+   [EN] ACCESSIBILITY: SKIP LINK & VISIBLE FOCUS STYLES
+   ============================================================================= */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: var(--color-terracotta);
+  color: #ffffff;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+  outline: 3px solid var(--color-terracotta-light);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta-light);
+  outline-offset: 2px;
 }
 
 /* =============================================================================
@@ -363,7 +393,8 @@ body {
 }
 
 .header-btn.primary:hover, .header-btn.primary:active {
-  background: var(--color-terracotta-light);
+  background: var(--color-terracotta-hover);
+  border-color: var(--color-terracotta-hover);
 }
 
 /* =============================================================================
@@ -639,6 +670,46 @@ body {
   height: 140px;
   position: relative;
   width: 100%;
+}
+
+/* =============================================================================
+   [PT-BR] RODAPÉ INSTITUCIONAL, RESPONSÁVEL & LINKS LEGAIS (SIDEBAR)
+   [EN] INSTITUTIONAL FOOTER, RESPONSIBLE PARTY & LEGAL LINKS
+   ============================================================================= */
+.sidebar-legal-footer {
+  flex-shrink: 0;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.legal-footer-line strong {
+  color: var(--text-primary);
+}
+
+.legal-footer-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.legal-footer-links-row a {
+  color: var(--color-terracotta-light);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.legal-footer-links-row a:hover {
+  color: #ffffff;
 }
 
 /* =============================================================================

@@ -34,6 +34,10 @@
 }
 
 .layer-group-header {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font-family: inherit;
   padding: 0.65rem 0.85rem;
   min-height: var(--touch-min-size);
   background: rgba(36, 32, 29, 0.7);
@@ -205,6 +209,43 @@
   height: 4px;
   accent-color: var(--color-terracotta);
   cursor: pointer;
+}
+
+/* [PT-BR] Fonte, licença e aviso de dados sensíveis no card de cada camada */
+/* [EN] Source, license and sensitive data notice inside each layer card */
+.layer-source-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.layer-source-meta a {
+  color: var(--color-terracotta-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.layer-source-meta a:hover {
+  color: #ffffff;
+}
+
+.layer-license-note {
+  color: var(--text-secondary);
+}
+
+.layer-sensitive-note {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 4px;
+  padding: 0.25rem 0.45rem;
+  margin-top: 0.15rem;
 }
 
 /* =============================================================================

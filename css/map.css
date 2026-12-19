@@ -153,7 +153,7 @@
    ============================================================================= */
 .coord-control-container {
   position: absolute;
-  bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(62px + env(safe-area-inset-bottom, 0px));
   left: 10px;
   z-index: 850;
 }
@@ -249,7 +249,7 @@
    ============================================================================= */
 .basemap-control-container {
   position: absolute;
-  bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(62px + env(safe-area-inset-bottom, 0px));
   right: 10px;
   z-index: 850;
 }
@@ -591,7 +591,7 @@
 }
 
 .popup-btn:hover, .popup-btn:active {
-  background: var(--color-terracotta-light);
+  background: var(--color-terracotta-hover);
 }
 
 .leaflet-tooltip {
@@ -610,14 +610,18 @@
    [EN] SIRGAS 2000 CARTOGRAPHIC ATTRIBUTION (DISCREET DARK BAR)
    ============================================================================= */
 .leaflet-control-attribution {
-  background: rgba(14, 13, 11, 0.90) !important;
-  color: #a8a29e !important;
-  font-size: 0.60rem !important;
-  padding: 2px 8px !important;
+  background: rgba(14, 13, 11, 0.92) !important;
+  color: #d6d3d1 !important;
+  font-size: 0.62rem !important;
+  line-height: 1.3 !important;
+  padding: 3px 8px !important;
   border-top-left-radius: 6px;
   border-top: 1px solid var(--border-subtle);
   border-left: 1px solid var(--border-subtle);
   backdrop-filter: blur(8px);
+  max-width: calc(100vw - 12px);
+  white-space: normal !important;
+  text-align: right;
 }
 
 .leaflet-control-attribution strong {
@@ -625,23 +629,22 @@
 }
 
 .leaflet-control-attribution a {
-  color: #d6d3d1 !important;
-  text-decoration: none;
+  color: #fdba74 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .leaflet-control-attribution a:hover {
-  color: var(--color-terracotta-light) !important;
-  text-decoration: underline;
+  color: #ffffff !important;
 }
 
 @media (max-width: 767px) {
   .leaflet-control-attribution {
-    font-size: 0.52rem !important;
-    padding: 1px 6px !important;
-    max-width: 65vw;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 0.56rem !important;
+    padding: 3px 6px !important;
+    max-width: 100vw;
+    white-space: normal !important;
+    text-align: center;
   }
 }
 
@@ -676,12 +679,12 @@
   }
 
   .coord-control-container {
-    bottom: 14px;
+    bottom: 42px;
     left: 14px;
   }
 
   .basemap-control-container {
-    bottom: 14px;
+    bottom: 42px;
     right: 14px;
   }
 }

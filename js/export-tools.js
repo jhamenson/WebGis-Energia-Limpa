@@ -43,6 +43,11 @@ class ExportTools {
 
     if (closeBtn) closeBtn.addEventListener("click", () => this.closeExportModal());
     if (cancelBtn) cancelBtn.addEventListener("click", () => this.closeExportModal());
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) this.closeExportModal();
+      });
+    }
 
     if (confirmBtn) {
       confirmBtn.addEventListener("click", () => this.executeExport());
@@ -146,7 +151,7 @@ class ExportTools {
       ctx.font = "bold 28px 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(title, margin, margin + 35);
 
-      ctx.fillStyle = "#ea580c";
+      ctx.fillStyle = "#fdba74";
       ctx.font = "bold 16px 'Plus Jakarta Sans', sans-serif";
       ctx.fillText(subtitle, margin, margin + 65);
 
@@ -184,11 +189,17 @@ class ExportTools {
         console.warn("[WebGIS Export] QR Code não embutido:", e);
       }
 
-      // 6. Rodapé de Autoria e Fontes Oficiais
-      //    Footer Authorship & Official Data Sources
+      // 6. Rodapé de Autoria, Fontes Oficiais e Crédito do Mapa Base Ativo
+      //    Footer Authorship, Official Data Sources & Active Basemap Attribution
+      const basemapAttr = (this.mapManager && typeof this.mapManager.getActiveBasemapAttributionText === "function")
+        ? this.mapManager.getActiveBasemapAttributionText()
+        : "Esri / OpenStreetMap contributors";
+      ctx.fillStyle = "#d6d3d1";
+      ctx.font = "12px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("Elaboração: Jhamenson Nascimento • Fontes: FUNAI • IBGE • ANA • Localização de aldeias aproximada", margin, finalCanvas.height - margin + 18);
       ctx.fillStyle = "#a8a29e";
-      ctx.font = "13px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("Elaboração feita por Jhamenson Nascimento • Fontes: FUNAI • IBGE • ANA • Base Cartográfica WebGIS", margin, finalCanvas.height - margin + 22);
+      ctx.font = "11px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`Mapa base: ${basemapAttr}`, margin, finalCanvas.height - margin + 36);
 
       // 7. Rosa dos Ventos / Indicador do Norte Cartográfico
       //    North Arrow Cartographic Indicator
