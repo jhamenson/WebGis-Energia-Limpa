@@ -117,8 +117,9 @@ class AttributeTable {
     const layers = this.layerCatalog.layers;
     layerSelect.innerHTML = `
       <option value="aldeias" ${this.currentLayerId === 'aldeias' ? 'selected' : ''}>Aldeias Indígenas Participantes do Projetos (${layers.aldeias ? layers.aldeias.count : 15})</option>
-      <option value="massaDeAgua" ${this.currentLayerId === 'massaDeAgua' ? 'selected' : ''}>Recursos Hídricos que Banham a Área de Estudo (${layers.massaDeAgua ? layers.massaDeAgua.count : 250})</option>
+      <option value="massaDeAgua" ${this.currentLayerId === 'massaDeAgua' ? 'selected' : ''}>Recursos Hídricos que Banham a Área de Estudo (${layers.massaDeAgua ? layers.massaDeAgua.count : 62})</option>
       <option value="terrasIndigenas" ${this.currentLayerId === 'terrasIndigenas' ? 'selected' : ''}>Territórios Indígenas (${layers.terrasIndigenas ? layers.terrasIndigenas.count : 4})</option>
+      <option value="trechosDrenagem" ${this.currentLayerId === 'trechosDrenagem' ? 'selected' : ''}>Trechos de Drenagem (BHO 6) (${layers.trechosDrenagem ? layers.trechosDrenagem.count : 35401})</option>
     `;
   }
 
@@ -184,7 +185,8 @@ class AttributeTable {
     // Apply text search filter and Indigenous Land filter
     this.filteredFeatures = allFeatures.filter(f => {
       // Filtro por TI / Indigenous Land filter (normaliza "/" e "-" para evitar inconsistências)
-      if (this.selectedTiFilter && this.selectedTiFilter !== "all") {
+      // Trechos não têm campo de TI, então o filtro por TI não se aplica a eles
+      if (this.currentLayerId !== "trechosDrenagem" && this.selectedTiFilter && this.selectedTiFilter !== "all") {
         const tiRaw = f.properties.terra_indigena || f.properties.terrai_nom || f.properties.nome_oficial || f.properties.ti_conexao || "";
         const norm = s => String(s).toLowerCase().replace(/[-/]/g, " ").replace(/\bti\b/g, "").replace(/\s+/g, " ").trim();
         if (!norm(tiRaw).includes(norm(this.selectedTiFilter))) return false;
@@ -278,6 +280,17 @@ class AttributeTable {
         { key: "populacao_estimada", label: "População Est." },
         { key: "municipios_lista", label: "Municípios" },
         { key: "uf_sigla", label: "UF" },
+        { key: "datum_oficial", label: "Datum" }
+      ];
+    }
+    if (layerId === "trechosDrenagem") {
+      return [
+        { key: "nome_formatado", label: "Nome / Rio" },
+        { key: "tipo_formatado", label: "Tipo" },
+        { key: "ntrechos", label: "Trechos (nº)" },
+        { key: "comprimento_km_formatado", label: "Comprimento" },
+        { key: "dominio_formatado", label: "Domínio" },
+        { key: "fonte_oficial", label: "Fonte" },
         { key: "datum_oficial", label: "Datum" }
       ];
     }

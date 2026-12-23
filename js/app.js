@@ -410,6 +410,26 @@ class App {
       });
     }
 
+    // 4. Indexa Trechos de Drenagem / Index Drainage Reaches (ANA BHO 6, só com nome)
+    const trcConfig = this.layerCatalog.layers.trechosDrenagem;
+    if (trcConfig && trcConfig.geoJsonData && trcConfig.geoJsonData.features) {
+      const addedTrecho = new Set();
+      trcConfig.geoJsonData.features.forEach(f => {
+        const nome = f.properties.nome_formatado || f.properties.nooriginal;
+        const trechoKey = `${nome}__${f.properties.nuordemcda}`;
+        if (nome && nome !== "Trecho de drenagem" && !addedTrecho.has(trechoKey)) {
+          addedTrecho.add(trechoKey);
+          this.searchIndex.push({
+            title: nome,
+            subtitle: `${f.properties.tipo_formatado || 'Trecho BHO 6'} • ANA (BHO 6)`,
+            type: "Trecho de drenagem",
+            feature: f,
+            layerId: "trechosDrenagem"
+          });
+        }
+      });
+    }
+
     // 3. Indexa Recursos Hídricos / Index Water Resources (ANA BHO)
     const mdaConfig = this.layerCatalog.layers.massaDeAgua;
     if (mdaConfig && mdaConfig.geoJsonData && mdaConfig.geoJsonData.features) {

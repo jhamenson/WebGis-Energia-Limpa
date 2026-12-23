@@ -407,7 +407,31 @@ window.enhanceMassaDaguaFeature = function(props) {
     p.perimetro_km_formatado = !isNaN(per) ? `${per.toFixed(2)} km` : `${p.nuperimkm} km`;
   }
 
-  p.fonte_oficial = "ANA (BHO / Dados Abertos) e base hidrografia Amazônia Legal (origem complementar pendente de confirmação)";
+  p.fonte_oficial = "ANA (BHO / Massas d'Água 2019)";
+  p.datum_oficial = "SIRGAS 2000 (EPSG: 4674)";
+  return p;
+};
+
+/**
+ * =============================================================================
+ * [PT-BR] NORMALIZAÇÃO DE TRECHOS DE DRENAGEM (ANA BHO 6)
+ * [EN] DRAINAGE REACHES NORMALIZATION (ANA BHO 6)
+ * =============================================================================
+ */
+window.enhanceTrechoDrenagemFeature = function(props) {
+  const p = { ...props };
+  const nomeRaw = cleanAccents(p.nooriginal || p.noriocomp || "").trim();
+  p.nome_formatado = nomeRaw ? nomeRaw : "Trecho de drenagem";
+  p.tipo_formatado = p.nuordemcda ? `Trecho BHO 6 • Ordem ${p.nuordemcda}` : "Trecho BHO 6";
+  if (p.ntrechos && p.ntrechos > 1) p.tipo_formatado += ` • ${p.ntrechos} trechos`;
+  p.dominio_formatado = cleanAccents(p.dedominial || "Domínio Público");
+  if (p.nucomptrec) {
+    const c = parseFloat(p.nucomptrec);
+    p.comprimento_km_formatado = !isNaN(c) ? `${c.toFixed(2)} km` : `${p.nucomptrec} km`;
+  } else {
+    p.comprimento_km_formatado = "-";
+  }
+  p.fonte_oficial = "ANA (BHO 6, versão 2022-10-11)";
   p.datum_oficial = "SIRGAS 2000 (EPSG: 4674)";
   return p;
 };

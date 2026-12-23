@@ -62,7 +62,7 @@ class AnalyticsPanel {
       totalPolos = aldConfig.geoJsonData.features.filter(f => f.properties && f.properties.e_polo_base).length;
     }
     const waterConfig = this.layerCatalog.layers.massaDeAgua;
-    const totalWater = waterConfig && waterConfig.count ? waterConfig.count : 250;
+    const totalWater = waterConfig && waterConfig.count ? waterConfig.count : 62;
 
     // Atualiza os elementos visuais dos cards de métricas
     // Update KPI card DOM elements

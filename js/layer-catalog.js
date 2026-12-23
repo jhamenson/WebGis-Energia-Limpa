@@ -59,10 +59,32 @@ class LayerCatalog {
         opacity: 0.85,
         geoJsonData: null,
         leafletLayer: null,
-        count: 250,
+        count: 62,
         sourceName: "ANA (BHO)",
         sourceUrl: "https://dadosabertos.ana.gov.br/",
-        licenseNote: "Dados Abertos (Decreto nº 8.777/2016) • Trechos Amazônia Legal: origem complementar pendente"
+        licenseNote: "Dados Abertos (Decreto nº 8.777/2016) • ANA — Massas d'Água 2019"
+      },
+      trechosDrenagem: {
+        id: "trechosDrenagem",
+        name: "Trechos de Drenagem (BHO 6)",
+        category: "hidrografia",
+        pane: "trechosPane",
+        path: "data/trecho_drenagem.geojson",
+        color: "#38bdf8",
+        weight: 1.2,
+        visible: false,
+        opacity: 0.9,
+        geoJsonData: null,
+        leafletLayer: null,
+        count: 35401,
+        segmentCount: 35401,
+        orderCounts: {1: 37, 2: 415, 3: 3099, 4: 8747, 5: 11818, 6: 8100, 7: 2766, 8: 396, 9: 23},
+        orderVisibility: {1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true},
+        subLayers: null,
+        lazy: true,
+        sourceName: "ANA (BHO 6)",
+        sourceUrl: "https://dadosabertos.ana.gov.br/",
+        licenseNote: "Dados Abertos (Decreto nº 8.777/2016) • BHO 6, versão 2022-10-11"
       },
       terrasIndigenas: {
         id: "terrasIndigenas",
@@ -96,6 +118,16 @@ class LayerCatalog {
    */
   async loadAllLayers() {
     this.renderCatalogTree();
+
+    // Painel próprio dos trechos (zIndex 450): acima das TIs (410) e das massas (440),
+    // abaixo das aldeias (550), para as linhas e os popups não ficarem por baixo dos polígonos
+    if (this.mapManager && this.mapManager.map1 && typeof this.mapManager.map1.createPane === "function") {
+      const map = this.mapManager.map1;
+      if (!map.getPane("trechosPane")) {
+        map.createPane("trechosPane");
+        map.getPane("trechosPane").style.zIndex = "450";
+      }
+    }
 
     try {
       // Ordem de carregamento estratigráfica (Base: Territórios -> Meio: Rios -> Topo: Aldeias)
@@ -166,6 +198,8 @@ class LayerCatalog {
 
       config.geoJsonData = data;
       config.count = data.features ? data.features.length : 0;
+      // Trechos: o contador mostra os 35.401 trechos originais, não as 395 linhas mescladas
+      if (config.segmentCount) config.count = config.segmentCount;
 
       // Normalização e enriquecimento de propriedades
       // Enhance and normalize feature properties
@@ -180,6 +214,8 @@ class LayerCatalog {
             feat.properties = window.enhanceAldeiaFeature(feat.properties, coords);
           } else if (config.id === "massaDeAgua" && window.enhanceMassaDaguaFeature) {
             feat.properties = window.enhanceMassaDaguaFeature(feat.properties);
+          } else if (config.id === "trechosDrenagem" && window.enhanceTrechoDrenagemFeature) {
+            feat.properties = window.enhanceTrechoDrenagemFeature(feat.properties);
           }
         });
       }
@@ -332,6 +368,61 @@ class LayerCatalog {
         }
       });
       return currentLayerGroup;
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Trechos de Drenagem BHO 6 (Linhas mescladas por ordem + nome)
+    //    Drainage reaches BHO 6 (Lines merged by order + name, 395 feições)
+    //    Uma subcamada por ordem (1 a 9), para ligar/desligar cada ordem
+    // -------------------------------------------------------------------------
+    if (config.id === "trechosDrenagem") {
+      config.subLayers = {};
+      config.hitLayers = {};
+      const orders = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      // ATENÇÃO: getOwner é uma função e NÃO o GeoJSON direto, porque o L.geoJSON
+      // chama onEachFeature DURANTE a construção, antes de 'sub'/'hit' existirem.
+      // Passar 'sub' direto aqui dava ReferenceError (TDZ) e a camada nem carregava.
+      const bindTrechoEvents = (feature, layer, getOwner) => {
+        layer.bindPopup(this.createPopupContent(config.id, feature.properties));
+        layer.on("mouseover", e => {
+          const l = e.target;
+          l.setStyle({ weight: 2.5, color: "#7dd3fc" });
+          const label = feature.properties.nome_formatado || feature.properties.nooriginal || "Trecho de drenagem";
+          l.bindTooltip(`<strong>${label}</strong><br><span style="font-size:0.75em;color:#38bdf8">${feature.properties.comprimento_km_formatado || ''}</span>`, { sticky: true });
+        });
+        layer.on("mouseout", e => {
+          const owner = getOwner();
+          if (owner) owner.resetStyle(e.target);
+        });
+      };
+      orders.forEach(orderNum => {
+        const feats = config.geoJsonData.features.filter(f => f.properties && f.properties.nuordemcda === orderNum);
+        if (!feats.length) return;
+        const sub = L.geoJSON({ type: "FeatureCollection", features: feats }, {
+          pane: config.pane || "trechosPane",
+          style: () => ({
+            color: "#38bdf8",
+            weight: 1.2,
+            opacity: config.opacity !== undefined ? config.opacity : 0.9
+          }),
+          onEachFeature: (feature, layer) => bindTrechoEvents(feature, layer, () => sub)
+        });
+        config.subLayers[orderNum] = sub;
+        // Camada invisível e larga (8px) com o mesmo popup: a linha fina de 1.2px é
+        // quase impossível de clicar por cima do polígono da TI; a camada larga
+        // pega o clique perto do rio e abre o popup do trecho, não o da TI.
+        const hit = L.geoJSON({ type: "FeatureCollection", features: feats }, {
+          pane: config.pane || "trechosPane",
+          style: () => ({ color: "#38bdf8", weight: 8, opacity: 0.01 }),
+          onEachFeature: (feature, layer) => bindTrechoEvents(feature, layer, () => hit)
+        });
+        config.hitLayers[orderNum] = hit;
+      });
+      // Só entram no grupo as ordens marcadas como visíveis
+      const visibleOrders = orders.filter(orderNum => (!config.orderVisibility || config.orderVisibility[orderNum] !== false) && config.subLayers[orderNum]);
+      // FeatureGroup (e não LayerGroup): só ele tem setStyle, para a barra de opacidade funcionar
+      const group = L.featureGroup(visibleOrders.flatMap(orderNum => [config.subLayers[orderNum], config.hitLayers[orderNum]]));
+      return group;
     }
 
     return null;
@@ -549,14 +640,64 @@ class LayerCatalog {
               <div class="popup-data-cell full-width">
                 <span class="popup-data-label">Fonte & Licença</span>
                 <span class="popup-data-val" style="font-size:0.7rem;color:#6ee7b7">
-                  <a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">ANA (BHO / Dados Abertos)</a> • SIRGAS 2000
-                  <br><span style="color:#b8b2ad;font-weight:400;">Trechos Amazônia Legal: origem complementar pendente de confirmação (<a href="termos.html#sec-fontes" style="color:#fdba74">ver Termos</a>).</span>
+                  <a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">ANA (BHO / Massas d'Água 2019)</a> • SIRGAS 2000
                 </span>
               </div>
             </div>
           </div>
           <div class="popup-footer">
             <span class="badge badge-blue"><i data-lucide="waves" aria-hidden="true" style="width:12px;height:12px"></i> BHO / Hidrografia</span>
+            <button type="button" class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" aria-hidden="true" style="width:12px;height:12px"></i> Centralizar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // POPUP: TRECHOS DE DRENAGEM (BHO 6)
+    // -------------------------------------------------------------------------
+    if (layerId === "trechosDrenagem") {
+      const nome = p.nome_formatado || "Trecho de drenagem";
+      const tipo = p.tipo_formatado || "Trecho BHO 6";
+      const dominio = p.dominio_formatado || "Domínio Público";
+      const comp = p.comprimento_km_formatado || "-";
+      return `
+        <div class="popup-card">
+          <div class="popup-header hydro-header">
+            <div class="popup-category" style="color:#38bdf8">
+              <i data-lucide="droplets" style="width:12px;height:12px"></i>
+              TRECHO DE DRENAGEM • ANA (BHO 6)
+            </div>
+            <div class="popup-title">${nome}</div>
+          </div>
+          <div class="popup-body">
+            <div class="popup-data-grid">
+              <div class="popup-data-cell">
+                <span class="popup-data-label">Tipo</span>
+                <span class="popup-data-val">${tipo}</span>
+              </div>
+              <div class="popup-data-cell">
+                <span class="popup-data-label">Comprimento</span>
+                <span class="popup-data-val" style="color:#38bdf8">${comp}</span>
+              </div>
+              ${p.ntrechos && p.ntrechos > 1 ? `<div class="popup-data-cell">
+                <span class="popup-data-label">Trechos</span>
+                <span class="popup-data-val">${Number(p.ntrechos).toLocaleString('pt-BR')} trechos mesclados</span>
+              </div>` : ''}
+              <div class="popup-data-cell">
+                <span class="popup-data-label">Domínio</span>
+                <span class="popup-data-val">${dominio}</span>
+              </div>
+              <div class="popup-data-cell full-width">
+                <span class="popup-data-label">Fonte & Licença</span>
+                <span class="popup-data-val" style="font-size:0.7rem;color:#6ee7b7">
+                  <a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7">ANA (BHO 6)</a> • SIRGAS 2000
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="popup-footer">
+            <span class="badge badge-blue"><i data-lucide="waves" aria-hidden="true" style="width:12px;height:12px"></i> BHO 6 / Hidrografia</span>
             <button type="button" class="popup-btn" onclick="window.App.zoomToCurrentFeature()"><i data-lucide="maximize-2" aria-hidden="true" style="width:12px;height:12px"></i> Centralizar</button>
           </div>
         </div>
@@ -590,6 +731,12 @@ class LayerCatalog {
         name: "Recursos Hídricos que Banham a Área de Estudo",
         icon: "waves",
         layerId: "massaDeAgua"
+      },
+      {
+        id: "group-trechos",
+        name: "Trechos de Drenagem (BHO 6)",
+        icon: "droplets",
+        layerId: "trechosDrenagem"
       },
       {
         id: "group-territorios",
@@ -646,6 +793,7 @@ class LayerCatalog {
                 </div>
               </div>
               ${sourceHtml}
+              ${layer.id === "trechosDrenagem" ? this.renderTrechoOrderBox(layer) : ""}
             </div>
           </div>
         </div>
@@ -659,14 +807,63 @@ class LayerCatalog {
   }
 
   /**
+   * [PT-BR] Caixa de ordens dos trechos (liga/desliga cada ordem 1 a 9)
+   * [EN] Drainage order toggles (turn each order 1-9 on/off)
+   */
+  renderTrechoOrderBox(layer) {
+    const counts = layer.orderCounts || {};
+    const vis = layer.orderVisibility || {};
+    const boxes = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(orderNum => `
+      <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.72rem;color:#d6d3d1;cursor:pointer;padding:2px 6px;border:1px solid rgba(255,255,255,0.12);border-radius:6px;background:rgba(255,255,255,0.04)">
+        <input type="checkbox" ${vis[orderNum] !== false ? 'checked' : ''} onchange="window.LayerCatalog.toggleTrechoOrder(${orderNum}, this.checked)" style="accent-color:#38bdf8">
+        Ordem ${orderNum} <span style="color:#a8a29e">(${(counts[orderNum] || 0).toLocaleString('pt-BR')})</span>
+      </label>`).join("");
+    return `
+      <div style="margin-top:8px;padding:8px;border-top:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:0.72rem;font-weight:700;color:#7dd3fc;margin-bottom:6px">Mostrar por ordem</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px">${boxes}</div>
+        <div style="font-size:0.68rem;color:#a8a29e;margin-top:6px">Ordem 1 = rios principais; quanto maior a ordem, mais afluente e fino. Desmarque as ordens maiores para limpar o mapa.</div>
+      </div>`;
+  }
+
+  /**
+   * [PT-BR] Liga/desliga uma ordem de trecho (1 a 9) sem recarregar a camada
+   * [EN] Toggles one drainage order (1-9) without reloading the layer
+   */
+  toggleTrechoOrder(orderNum, isVisible) {
+    const layer = this.layers.trechosDrenagem;
+    if (!layer) return;
+    if (!layer.orderVisibility) layer.orderVisibility = {};
+    layer.orderVisibility[orderNum] = isVisible;
+    const sub = layer.subLayers && layer.subLayers[orderNum];
+    const hit = layer.hitLayers && layer.hitLayers[orderNum];
+    if (!sub || !layer.leafletLayer) return;
+    if (isVisible) {
+      layer.leafletLayer.addLayer(sub);
+      if (hit) layer.leafletLayer.addLayer(hit);
+    } else {
+      layer.leafletLayer.removeLayer(sub);
+      if (hit) layer.leafletLayer.removeLayer(hit);
+    }
+  }
+
+  /**
    * [PT-BR] Alterna visibilidade da camada (Ligar / Desligar)
    * [EN] Toggles layer visibility (Turn On / Off)
    */
-  toggleLayer(layerId, isVisible) {
+  async toggleLayer(layerId, isVisible) {
     const layer = this.layers[layerId];
     if (!layer) return;
 
     layer.visible = isVisible;
+
+    // Carregamento preguiçoso: trechos só baixam quando ligados, para não pesar a abertura do site
+    if (isVisible && !layer.leafletLayer && layer.lazy) {
+      await this.loadLayer(layer);
+      this.renderCatalogTree();
+      if (window.AttributeTable) window.AttributeTable.populateLayerSelect();
+      if (window.App) window.App.buildSearchIndex();
+    }
     if (layer.leafletLayer) {
       if (isVisible) {
         if (this.mapManager && this.mapManager.map1) {
@@ -718,6 +915,15 @@ class LayerCatalog {
           fillOpacity: layer.opacity * 0.20
         });
       }
+    } else if (layerId === "trechosDrenagem") {
+      // LayerGroup não tem setStyle, por isso a barra não funcionava: aplica em cada subcamada
+      Object.values(layer.subLayers || {}).forEach(sub => {
+        if (typeof sub.setStyle === "function") sub.setStyle({ opacity: layer.opacity });
+      });
+      // A camada invisível de clique continua invisível, não segue a barra de opacidade
+      Object.values(layer.hitLayers || {}).forEach(hit => {
+        if (typeof hit.setStyle === "function") hit.setStyle({ opacity: 0.01 });
+      });
     }
   }
 
